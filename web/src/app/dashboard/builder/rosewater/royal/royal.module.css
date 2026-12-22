@@ -1,0 +1,896 @@
+@import "@fontsource/noto-serif-tamil/tamil-400.css";
+
+.royal[data-royal] {
+  --wine: #451321;
+  --dark: #240911;
+  --bronze: #b4986f;
+  --gold: #d2b78b;
+  --paper: #fff4de;
+  --line: #e3be8266;
+  --tone: #601f2c;
+  --wash: #f6e9d4;
+  --serif: "Cormorant Garamond Variable", "Noto Serif Tamil", Georgia, serif;
+  --velvet: #32101a;
+  width: 100%;
+  color: var(--paper);
+  background: var(--dark);
+}
+:global(body):has(.royal) { background: #240911; }
+.royal .book { text-align: center; font: 500 20px/1.4 var(--serif); }
+.royal :is(a,button):focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+.royal :is(section,div):focus { outline: none; }
+.royal + :global(.invitation-credit) { background: var(--dark); border-color: var(--line); }
+.royal + :global(.invitation-credit) a { color: var(--gold); }
+:global(html):has(.royal dialog[open]) { overflow: hidden; }
+.royal[data-royal] .nav {
+  gap: clamp(5px,2.5vw,10px);
+  left: clamp(16px,3vw,54px);
+  right: clamp(16px,3vw,54px);
+  color: var(--paper);
+}
+.royal[data-royal] .nav > button, .royal[data-royal] .nav nav {
+  background: #240913a6;
+  border: 1px solid var(--line);
+  color: var(--paper);
+  backdrop-filter: blur(16px);
+}
+.royal[data-royal] .nav > button:is(:hover,[aria-expanded=true],[aria-pressed=true]),
+.royal[data-royal] .nav nav a:is(:hover,[aria-current]) { background: var(--wine); color: var(--gold); }
+.royal[data-royal] .nav nav { background: #260910f5; }
+.royal[data-royal] .nav > button[data-playing] { position: static; translate: none; }
+.royal .nav > button[data-playing] span { font-weight: 400; }
+.royal .nav button[lang="ta"] { font: 400 13px "Noto Serif Tamil", serif; }
+.royal[data-royal] .nav > button:first-child { padding: 0 13px 0 17px; }
+.royal .nav button:first-child span { font-weight: 500; color: var(--gold); }
+.royal .nav button:first-child i { font: italic 300 15px var(--serif); }
+.royal progress { height: 2px; }
+.royal .nav button svg { stroke-width: 1.5; }
+.book .label, .scripture cite, .next, .families :global(.hook) {
+  font: 500 clamp(10px, 1.4svh, 14px)/1.5 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .28em;
+  text-indent: .28em;
+  color: var(--gold);
+}
+.book :is(.label,cite,.next):lang(ta), .families :global(.hook):lang(ta) {
+  font: 400 clamp(12px,1.65svh,16px)/1.7 "Noto Serif Tamil", serif;
+  letter-spacing: normal;
+  text-indent: 0;
+}
+.next, .families :global(.hook) {
+  display: inline-flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 10px;
+  margin-top: 3svh;
+  transition: color .3s;
+  letter-spacing: .18em;
+}
+.next:hover, .families :global(.hook):hover { color: white; }
+.rule { width: clamp(106px,13vw,168px); margin: 4svh auto; color: var(--bronze); }
+
+/* The chapel recedes as the palace and portrait come into view. */
+.entry { position: relative; isolation: isolate; --journey: 0; }
+.cover {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--dark);
+}
+.chapel, .palace, .chapel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.palace {
+  filter: saturate(.52);
+  opacity: .47;
+  transform: scale(calc(1.15 - var(--journey) * .15));
+}
+.chapel {
+  background: var(--dark);
+  transform-origin: center 70%;
+  transform: scale(calc(1 + var(--journey) * .7));
+  opacity: calc(1 - var(--journey) * 1.42);
+}
+.chapel img { height: 95%; filter: saturate(.65) brightness(.88); }
+.chapel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#1a020729,transparent 42%,transparent 72%,#25091322 82%,var(--dark) 95%);
+}
+.heading {
+  position: absolute;
+  inset: 7% 0 62%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.7svh;
+  opacity: calc(1 - var(--journey) * 3);
+  translate: 0 calc(-9svh * var(--journey));
+}
+.heading .label { letter-spacing: .42em; }
+.heading h1 {
+  display: flex;
+  white-space: nowrap;
+  font: 400 min(9.2vw,14.5svh)/.99 var(--serif);
+  letter-spacing: -.035em;
+  gap: .25em;
+  align-items: baseline;
+}
+.heading em, .couple em, .names em {
+  font: italic 400 .34em/1 var(--serif);
+  color: var(--gold);
+  letter-spacing: 0;
+}
+.heading time {
+  font: 500 clamp(14px,2.1svh,23px)/1.5 var(--serif);
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.heading time:lang(ta) { letter-spacing: 0; font-size: clamp(13px,1.8svh,17px); }
+.heading time::before, .heading time::after {
+  content: "";
+  width: min(5.1vw,76px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--bronze));
+}
+.heading time::after { rotate: 180deg; }
+.open {
+  position: absolute;
+  bottom: max(3.8svh,env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  white-space: nowrap;
+  font: 500 clamp(11px,1.42svh,14px)/1.35 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .19em;
+  color: var(--dark);
+  background: var(--gold);
+  border-radius: 5px;
+  padding: 0 32px;
+  min-height: clamp(46px,6svh,60px);
+  opacity: calc(1 - var(--journey) * 4);
+  transition: filter .3s;
+}
+.open:lang(ta) { font: 400 13px "Noto Serif Tamil", serif; letter-spacing: 0; padding-inline: 21px; }
+.open:hover { filter: brightness(1.1); }
+.couple {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8vw;
+  padding: 92px 5vw 60px;
+  min-height: 100svh;
+  background: linear-gradient(90deg,#26081411,#26081440 36%,#280911ec 68%,#21080ff5),
+    linear-gradient(transparent 76%,var(--dark));
+}
+.portrait {
+  position: relative;
+  width: min(33vw,46svh,520px);
+  aspect-ratio: 4 / 5.4;
+  border: 1px solid var(--bronze);
+  background: var(--dark);
+  overflow: hidden;
+}
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.couple h2 { font: 400 min(8.8vw,13svh)/1 var(--serif); margin: 3svh auto; letter-spacing: -.03em; }
+.couple em { display: block; margin: .12em 0; }
+.place { font-size: clamp(18px,2.3vw,27px); }
+.place:lang(ta) { font-size: clamp(13px,1.6vw,18px); }
+@media(min-aspect-ratio: 163/100) {
+  .chapel img { object-fit: fill; max-width: 182svh; margin-inline: auto; }
+}
+@media(min-aspect-ratio: 183/100) {
+  .chapel img { mask-image: linear-gradient(90deg,transparent,#000 8% 92%,transparent); }
+}
+@media(max-aspect-ratio: 4/5) {
+  .chapel img { top: 0; height: 100%; object-fit: fill; max-width: 62svh; margin-inline: auto; filter: saturate(.88); }
+  .chapel::after { background: linear-gradient(transparent 78%,#21081145 83%,#20070ff2); }
+  .heading { inset: 10% 0 55%; gap: 1.9svh; }
+  .heading h1 { font-size: min(18.8vw,9.6svh); flex-direction: column; align-items: center; gap: 0; }
+  .heading time { font-size: clamp(13px,3.7vw,20px); }
+  .heading .label { letter-spacing: .33em; }
+  .open { bottom: max(3.6svh,env(safe-area-inset-bottom)); }
+}
+@media(min-aspect-ratio: 63/100) and (max-aspect-ratio: 4/5) {
+  .chapel img { mask-image: linear-gradient(90deg,transparent,#000 9% 91%,transparent); }
+}
+@media(max-aspect-ratio: 11/10) {
+  .couple { flex-direction: column; gap: 4.8svh; padding: max(80px,10svh) 6vw 2svh;
+    background: linear-gradient(transparent 25%, #250811db 63%,var(--dark)); }
+  .portrait { width: min(60vw,32svh); }
+  .couple h2 { font-size: min(13.7vw,8.5svh); margin: 1.5svh auto; }
+  .couple em { display: inline; }
+  .couple .next { margin-top: 1.8svh; }
+}
+@media(max-height: 560px) and (orientation: landscape) {
+  .royal[data-royal] .nav { gap: 4px; }
+  .royal[data-royal] .nav > button { height: 38px; padding: 0 10px; }
+  .royal[data-royal] .nav > button[data-playing] { width: 38px; }
+  .royal .nav > button[data-playing] span { display: none; }
+  .heading { inset: 6% 0 61%; }
+  .heading h1 { font-size: min(9vw,13svh); }
+  .heading time { font-size: 12px; }
+  .open { min-height: 40px; bottom: 2svh; }
+}
+
+.scripture,.letter,.events section {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  position: relative;
+  min-height: 100svh;
+  padding: max(92px,11svh) 6vw max(48px,6svh);
+  background: var(--velvet);
+}
+.scripture {
+  background: var(--velvet);
+  isolation: isolate;
+  overflow: hidden;
+}
+.scripture blockquote { margin-bottom: 3svh; }
+.scripture .rule { margin-top: 0; }
+.scripture p {
+  margin: auto;
+  max-width: 26ch;
+  font: 400 clamp(34px,min(4.4vw,6.9svh),74px)/1.22 var(--serif);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.scripture p:lang(ta) {
+  font: 400 clamp(18px,2.35vw,33px)/1.92 "Noto Serif Tamil", serif;
+  letter-spacing: normal;
+  max-width: 40ch;
+}
+.scripture cite { display: block; margin-top: 5svh; }
+.scripture .next { position: absolute; bottom: 5%; }
+.letter {
+  background: var(--dark);
+}
+.stationery {
+  width: min(100%,750px);
+  padding: clamp(18px,3.8svh,42px) 5% clamp(12px,2.8svh,32px);
+  background: var(--velvet);
+  border: 1px solid var(--line);
+}
+.stationery h2 { font: 500 clamp(24px,3.8svh,39px)/1.16 var(--serif); margin-top: 1.4svh; }
+.stationery h2 span, .stationery em, .stationery small { display: block; }
+.stationery h2 em { font: italic 300 .63em/1.35 var(--serif); color: var(--gold); }
+.stationery h2:lang(ta) { font: 400 clamp(15px,2.8vw,24px)/1.7 var(--serif); }
+.stationery h2 em:lang(ta) { font: 400 13px/1.9 "Noto Serif Tamil",serif; }
+.stationery p {
+  max-width: 43ch;
+  margin: 3svh auto;
+  text-wrap: balance;
+  color: #f1dfcb;
+  font: 300 clamp(16px,2.12svh,22px)/1.55 var(--serif);
+}
+.stationery p:lang(ta) { font: 400 clamp(13px,1.7vw,19px)/1.9 var(--serif); }
+.names h3 { font: 500 clamp(29px,5svh,56px)/1.1 var(--serif); color: var(--paper); }
+.names h3:lang(ta) { font: 400 clamp(18px,3.2vw,29px)/1.6 var(--serif); }
+.names small { font: 400 clamp(12px,1.65svh,17px)/1.6 var(--sans); margin-top: 4px; letter-spacing: .13em; }
+.names em { font-size: clamp(26px,4svh,46px); margin: 1.4svh auto; }
+.names em:lang(ta) { font: 400 14px/1.7 var(--serif); }
+.families { background: var(--dark); }
+.families > section {
+  width: min(100%,1160px);
+  min-height: 100svh;
+  margin: auto;
+  padding: max(92px,11svh) min(5vw,72px) 4svh;
+  display: grid;
+  align-items: center;
+}
+.families :is(figcaption,dialog) div > div > div + div { margin-top: 1.4svh; }
+.families figcaption > div > div:first-child { margin-top: 2.5svh; }
+.families :global(.fpin) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.families :global(.blessing) {
+  grid-column: 1 / -1;
+  font: 400 clamp(38px,4.8vw,76px)/1.05 var(--serif);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  margin-bottom: 5svh;
+}
+.families :global(.blessing):lang(ta) { font: 400 clamp(22px,3vw,36px)/1.65 var(--serif); letter-spacing: 0; }
+.families :global(.fam-glow), .families :global(.fam-sprigs), .families :global(.fam-doves) { display: none; }
+.families figure { padding: 0 12px; }
+.families figure + figure { border-left: 1px solid var(--line); }
+.families :global(.fam-img),.families :global(.fam-large) {
+  position: relative;
+  width: clamp(82px,11svh,132px);
+  margin: 0 auto 1.75svh;
+}
+.families :global(.fam-img) button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border-radius: 50%;
+}
+.families :global(.fam-medallion) {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  outline: 1px solid var(--line);
+  outline-offset: 4px;
+}
+.families :global(.fam-expand) svg {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  color: var(--gold);
+  border-radius: 50%;
+  background: var(--wine);
+  border: 1px solid var(--line);
+}
+.families :global(.fam-who), .families h3 {
+  display: block;
+  font: 500 clamp(30px,3vw,44px)/1.2 var(--serif);
+  color: var(--gold);
+}
+.families :global(.fam-who):lang(ta),.families h3:lang(ta) { font: 400 clamp(20px,2.25vw,29px)/1.7 var(--serif); }
+.families :is(figcaption,dialog) div > span {
+  font: 500 clamp(10px,1.35svh,13px)/1.5 var(--sans);
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.families :is(figcaption,dialog) div > span:lang(ta) {
+  font: 400 13px/1.6 "Noto Serif Tamil",serif;
+  letter-spacing: 0;
+}
+.families :is(figcaption,dialog) p[lang] {
+  font: 500 clamp(20px,min(2.35vw,2.8svh),29px)/1.25 var(--serif);
+  text-wrap: balance;
+  color: var(--paper);
+}
+.families :global(.hook) { grid-column: 1 / -1; justify-self: center; }
+.families :global(.cue-arrow) { width: 16px; }
+.families dialog {
+  position: fixed;
+  width: min(92vw,530px);
+  margin: auto;
+  background: var(--velvet);
+  color: var(--paper);
+  border: 1px solid var(--bronze);
+  max-height: 92svh;
+  padding: 45px 16px 24px;
+  overscroll-behavior: contain;
+}
+.families dialog::backdrop { background: #160409d9; backdrop-filter: blur(6px); }
+.families :global(.fam-dismiss) { position: absolute; top: 6px; right: 6px; padding: 14px; }
+.families :global(.fam-switch) {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-top: 18px;
+  color: var(--gold);
+}
+@media(min-width: 761px) {
+  .families figure, .families figcaption, .families figcaption > div {
+    display: grid;
+    grid-template-rows: subgrid;
+  }
+  .families figure { grid-row: span 4; }
+  .families figcaption { grid-row: span 3; }
+  .families figcaption > div { grid-row: span 2; }
+  .families figcaption > div > div { margin: 0; }
+  .families figcaption > div > div + div { width: min(100%,350px); border-top: 1px solid #e3be8233; margin: 2svh auto 0; padding: 1.6svh 10px 0; }
+}
+@media(max-width:760px) {
+  .families :global(.fpin) { grid-template-columns: 1fr; }
+  .families figure + figure { border-left: none; border-top: 1px solid var(--line); margin-top: 4svh; padding-top: 4svh; }
+  .families figure { padding-inline: 0; }
+  .scripture p { max-width: 84vw; }
+  .scripture p:lang(ta) { max-width: 81vw; font-size: clamp(16px,4.85vw,22px); }
+  .scripture p { font-size: clamp(26px,7.9vw,42px); }
+  .stationery h2 { font-size: clamp(22px,6.4vw,34px); }
+  .actions { flex-direction: column; }
+  .actions :is(a,button) { min-width: 200px; }
+  .events h2 { font-size: clamp(40px,12vw,64px); }
+  .names h3 { font-size: clamp(24px,7.3vw,36px); }
+  .stationery p { font-size: clamp(15px,3.8vw,18px); }
+}
+@media(max-height:620px) {
+  .scripture .next { position: static; }
+}
+
+.events section { isolation: isolate; background: var(--dark); }
+.events section::before, .book :global(#blessing)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("./palace.webp") center / cover;
+  filter: saturate(.54);
+  opacity: .46;
+}
+.events section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 54% 75% at center,#270a12 15%,#2f0c17ed 50%,#25081154 100%);
+}
+.events section + section::before { background-image: url("../banquet.webp"); opacity: .62; }
+.events section > div { width: min(100%,750px); }
+.events h2 {
+  font: 400 clamp(50px,min(8vw,11svh),106px)/1.04 var(--serif);
+  margin: 3svh auto 1.5svh;
+  letter-spacing: -.035em;
+}
+.events h2:lang(ta) { font: 400 clamp(28px,5vw,60px)/1.6 var(--serif); letter-spacing: 0; }
+.when { color: var(--gold); font: italic 400 clamp(22px,3svh,36px)/1.4 var(--serif); }
+.events h3 { font-size: clamp(26px,3.1vw,50px); line-height: 1.2; }
+.events address { font-size: clamp(18px,2vw,26px); font-style: normal; margin-top: .4em; }
+.events :is(address,.when,h3):lang(ta) { font: 400 clamp(15px,2.1vw,24px)/1.8 var(--serif); }
+.actions, .actions :is(a,button) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.actions { margin-top: 5svh; }
+.actions :is(a,button), .royal .book :global(#blessing) :is(a,button) {
+  min-height: 46px;
+  padding: 12px 22px;
+  border-radius: 5px;
+  font: 500 14px/1.4 var(--sans);
+  color: var(--paper);
+  background: #270811b0;
+  border: 1px solid var(--line);
+}
+.actions :is(a,button):lang(ta), .royal .book :global(#blessing) :is(a,button):lang(ta) {
+  font: 400 13px/1.6 "Noto Serif Tamil",serif;
+}
+.actions a:first-child,.actions :is(a,button):hover, .royal .book :global(#blessing) :is(a,button):hover {
+  background: var(--gold);
+  color: var(--dark);
+}
+.book :global(#rsvp) { padding: 96px 5vw 60px; background: var(--velvet); }
+.book :global(#rsvp form), .book :global(#rsvp .keepsake-reply) { font-family: var(--sans); background: #fff6e6; }
+.book :global(#blessing) { background: var(--dark); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6svh; }
+.book :global(#blessing)::before {
+  background: linear-gradient(#22061166,#230611aa),url("../banquet.webp") center/cover;
+}
+.book :global(#blessing) > div:nth-child(n+2) { position: relative; inset: auto; width: 96%; translate: none; }
+.book :global(#blessing) > div > h2 { font: 400 min(12.5vw,12svh)/1 var(--serif); letter-spacing: -.03em; }
+.royal .book :global(#blessing) > a { padding: 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  .heading > * { animation: appear 1s ease-out backwards; }
+  .heading h1 { animation-delay: .12s; }
+  .heading time { animation-delay: .28s; }
+
+
+  @keyframes appear { from { opacity: .33; translate: 0 16px; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover { position: relative; }
+  .couple { background: linear-gradient(#270814ab,#240911ee),url("./palace.webp") center/cover; }
+  .royal * { transition: none; }
+}
+
+.translate {
+  display: inline-flex;
+  gap: 9px;
+  justify-self: center;
+  align-items: center;
+  padding: 10px 14px;
+  font: 400 14px/1.6 var(--sans);
+  color: var(--gold);
+  border-bottom: 1px solid var(--line);
+}
+.translate:lang(ta) { font-family: "Noto Serif Tamil",serif; font-size:13px; }
+.events .rule { margin-block: 2.6svh; }
+.events .actions { margin-top: 3.2svh; }
+.events .next { margin-top: 2svh; }
+.events section + section:has(button[aria-pressed="false"])::before { opacity:.17; }
+@media(max-height:740px) {
+  .scripture .next { position:static; }
+  .events section { padding-block: 76px 20px; }
+}
+@media(min-aspect-ratio: 801/1000) {
+  .heading { inset: 3% 0 69%; }
+  .chapel img { filter: saturate(.68) brightness(.94); }
+}
+@media(max-aspect-ratio: 4/5) {
+  .heading { inset: 10% 0 55%; }
+}
+@media(prefers-reduced-motion:no-preference) {
+
+  .portrait {
+    transform: perspective(1150px) rotateX(calc(-6deg * var(--dy,0))) rotateY(calc(8deg * var(--dx,0)));
+    transition:transform .4s ease-out;
+  }
+  .families :global(.fam-keepsake) { animation: turnPage .55s ease-out; }
+  .families :global(.fam-card[open]) { animation: unfold .55s ease-out; }
+  .families :global(.fam-img) { transition:transform .45s; }
+  .families :global(.fam-img):is(:hover,:focus-within) { transform: perspective(400px) rotateY(14deg) translateZ(20px); }
+  .events section + section::before { transition:opacity 1s; }
+  @keyframes turnPage { from { transform:perspective(850px) rotateY(-54deg); opacity:0; } }
+  @keyframes unfold { from { transform:perspective(1000px) rotateX(-18deg) translateZ(-180px); opacity:0; } }
+}
+
+.walk {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  filter: saturate(.55) brightness(.94);
+}
+.skip {
+  position: absolute;
+  bottom: 4svh;
+  right: 5vw;
+  z-index: 2;
+  color: var(--paper);
+  font: 500 14px var(--sans);
+  background: #240911ba;
+  border: 1px solid var(--line);
+  border-radius: 2em;
+  padding: 12px 22px;
+}
+.skip[hidden] { display: none; }
+.open { cursor: pointer; border: 0; }
+.entry[data-walking] .chapel { transform: none; opacity: calc(1 - var(--reveal,0)); }
+.entry[data-walking] .couple { opacity: var(--reveal,0); }
+.entry[data-walking] :is(.heading,.open,.chapel::after,.cover > :not(.chapel,.palace)) {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s;
+}
+.entry[data-walking] .chapel::after { background: none; }
+.entry[data-walking] .chapel img { visibility: hidden; }
+.royal .nav { transition: opacity .35s; }
+.royal:has(.entry[data-walking]) .nav { opacity: 0; pointer-events: none; }
+@media(max-height: 620px) and (orientation: portrait) {
+  .open { bottom: 2.4svh; min-height: 42px; }
+}
+
+.events section:first-child::before {
+  background: url("./interior.webp") center / cover;
+  right: 40%;
+  opacity: .93;
+  filter: saturate(.76);
+}
+.events section:first-child::after {
+  background: linear-gradient(90deg,#23081212 22%,var(--dark) 60%);
+}
+.events section:first-child { padding-left: 50%; padding-right: 3%; }
+@media(max-width: 960px), (orientation: portrait) {
+  .events section:first-child { padding: max(140px,24svh) 6vw 5svh; }
+  .events section:first-child::before { inset: 0 0 auto; height: 35svh; background-position: center 54%; }
+  .events section:first-child::after { background: linear-gradient(transparent 12svh,var(--dark) 35svh); }
+}
+.book :global(#blessing) > div[aria-hidden] > :is(i,span) { display: none; }
+.royal .book :global(#blessing) > div > h2 i { font: italic 400 .43em/1 var(--serif); }
+
+/* The engraved edges follow the shape of the page, clear of the text. */
+.royal {
+  --engraving: url("./tracery.webp") center / 100% 100% no-repeat;
+}
+.scripture, .families, .letter { position: relative; isolation: isolate; }
+.scripture::before, .families::before, .letter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--engraving);
+  opacity: .72;
+}
+.families::before { opacity: .32; }
+.letter::before { background-size: cover; opacity: .24; }
+.scripture .next { position: static; margin-top: 4svh; }
+.scripture p { font-size: clamp(38px,min(5.2vw,7.6svh),88px); max-width: min(24ch,70vw); }
+.scripture p:lang(ta) { font-size: clamp(23px,2.75vw,42px); max-width: min(38ch,68vw); }
+.stationery {
+  position: relative;
+  width: min(100%,850px);
+  padding-block: 4svh 2svh;
+  background: #3b101c;
+  outline: 1px solid var(--bronze);
+  outline-offset: 6px;
+}
+.stationery p { font-size: clamp(18px,2.45svh,26px); font-weight: 400; }
+.stationery h2 { font-size: clamp(28px,4.25svh,46px); }
+.portrait { width: min(37vw,51svh,620px); }
+.families :global(.fam-img), .families :global(.fam-large) { width: clamp(96px,13svh,156px); }
+.book :global(#blessing) > div > h2 { font-size: min(13.5vw,14svh); }
+.book :global(#blessing)::before { opacity: .75; }
+.events section + section::before { opacity: .78; }
+@media(max-aspect-ratio: 11/10) {
+  .royal { --engraving: url("./tracery-tall.webp") center / 100% 100% no-repeat; }
+  .portrait { width: min(73vw,37svh); }
+  .couple { gap: 3.5svh; padding-block: max(78px,9svh) 3svh; }
+  .couple h2 { font-size: min(14vw,9svh); }
+  .scripture { padding-block: max(90px,13svh) 10svh; }
+  .scripture p { max-width: 83vw; font-size: clamp(29px,min(9.6vw,5.2svh),58px); }
+  .scripture p:lang(ta) { font-size: clamp(17px,min(5.4vw,3.05svh),32px); max-width: 80vw; line-height: 1.86; }
+  .scripture .next { margin-top: 3svh; }
+  .letter { padding: max(78px,10svh) 4vw 4svh; }
+  .letter::before { background: none; }
+  .stationery { background: var(--engraving); padding: 8svh 5vw 7svh; outline: none; border: 0; }
+  .stationery h2 { font-size: clamp(23px,7vw,38px); }
+  .stationery p { font-size: clamp(17px,4.5vw,23px); margin-block: 2.4svh; }
+  .stationery p:lang(ta) { font-size: clamp(14px,3.65vw,20px); }
+  .stationery .next { margin-top: 1.5svh; }
+  .families > section { padding-block: max(98px,12svh) 11svh; padding-inline: 7vw; }
+  .families::before { opacity: .5; }
+}
+@media(max-aspect-ratio:4/5) {
+  .heading { inset: 10% 0 49%; gap: 2.25svh; }
+  .heading h1 { font-size: min(21vw,10.2svh); }
+}
+
+
+/* The blessing is lit from above. Keep the reading column between the pendants. */
+.scripture::before { opacity: .46; }
+.chandeliers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(var(--bronze),var(--bronze)) 12% top / 1px 68px no-repeat,
+              linear-gradient(var(--bronze),var(--bronze)) 88% top / 1px 68px no-repeat;
+}
+.lamp {
+  pointer-events: auto;
+  position: absolute;
+  top: 68px;
+  left: 12%;
+  translate: -50% 0;
+  width: min(19vw,32svh);
+  aspect-ratio: 2/3;
+  background: url("./chandelier.webp") center / contain no-repeat;
+  filter: saturate(.6);
+  opacity: .87;
+  mask-image: linear-gradient(90deg,transparent,#000 6% 94%,transparent);
+}
+.lamp + .lamp { left: 88%; }
+.scripture p { max-width: min(53vw,25ch); line-height: 1.17; font-size: min(4.75vw,7.4svh); }
+.scripture p:lang(ta) { max-width: 51vw; font-size: min(2.35vw,4svh); }
+.scripture .rule { margin: 4svh auto 2svh; }
+.scripture cite { margin: 0; letter-spacing: .32em; }
+.scripture blockquote { margin-bottom: 2svh; }
+.scripture .next { margin-top: 3svh; }
+
+/* Silk behind the invitation, with the existing tracery confined to its edges. */
+.letter {
+  background: #290a14;
+  padding: max(80px,9svh) 5vw max(36px,4svh);
+}
+.letter::before {
+  background: url("./silk.webp") center bottom / cover;
+  opacity: .55;
+  box-shadow: inset 0 0 10vw #1d030ba1;
+}
+.letter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--engraving);
+  mask-image: linear-gradient(90deg,black,transparent 19% 81%,black);
+  opacity: .65;
+}
+.stationery {
+  width: min(65vw,820px);
+  padding: clamp(18px,3svh,40px) 4vw 1svh;
+  background: #390e1cf2;
+  border: 1px solid #d3b17a87;
+  outline: 1px solid #d3b17ab0;
+  outline-offset: 5px;
+  box-shadow: inset 0 0 36px #1b050c62;
+}
+.crest {
+  height: clamp(68px,11.6svh,138px);
+  background: url("./crest.svg") center / contain no-repeat;
+  margin: auto;
+}
+.stationery h2 {
+  font-size: clamp(24px,3.65svh,40px);
+  margin-top: 1.5svh;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.stationery h2 em { line-height: 1.15; margin-block: .25svh; }
+.stationery .rule { margin: 1.9svh auto 1.5svh; width: 120px; }
+.stationery p { max-width: 44ch; margin: 0 auto 2.5svh; font-size: clamp(18px,2.32svh,25px); line-height: 1.38; }
+.stationery p:lang(ta) { line-height: 1.75; }
+.names h3 { font-size: clamp(32px,5.25svh,60px); letter-spacing: -.015em; }
+.names small { color: var(--gold); font-size: clamp(11px,1.4svh,15px); letter-spacing: .19em; }
+.names em { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 1.1svh auto; font-size: clamp(24px,3.2svh,36px); }
+.names em::before,.names em::after { content:""; width: 38px; height: 1px; background: var(--line); }
+.stationery .next { margin-top: 1.8svh; }
+.families::before { opacity: .59; }
+.families :global(.blessing) { font-size: clamp(38px,4.25vw,70px); margin-bottom: 3.5svh; }
+.families :global(.blessing)::after {
+  content: ""; display: block; height: 24px; margin: 1.5svh auto 0;
+  background: url("./family-rule.svg") center / contain no-repeat;
+}
+.families :global(.fam-medallion) { outline-offset: 5px; border-color: var(--bronze); }
+.families :global(.fam-img)::before {
+  content:""; position:absolute; inset:-11px -28px;
+  background: url("./laurel.svg") center / 100% 100% no-repeat;
+  pointer-events:none;
+}
+.families :global(.fam-img) { margin-bottom: 2.2svh; }
+.families figcaption > div > div:first-child { margin-top: 1.7svh; }
+.families :is(figcaption,dialog) div > span:lang(en) { letter-spacing: .17em; }
+@media(max-aspect-ratio: 11/10), (max-width: 800px) {
+  .chandeliers {
+    position: relative;
+    width: 100%;
+    height: clamp(94px,17svh,210px);
+    margin-top: 62px;
+    background: none;
+  }
+  .chandeliers .lamp { left: 50%; height: 100%; width: auto; top: 0; }
+  .lamp + .lamp { display:none; }
+  .chandeliers::after {
+    content:""; position:absolute; left: 50%; width: 1px; height: 62px; top: -62px;
+    background: var(--bronze); opacity: .65;
+  }
+  .scripture { align-content: start; padding: 0 7vw 10svh; grid-template-rows: auto 1fr auto auto; }
+  .scripture blockquote { margin: 2svh auto 1.5svh; }
+  .scripture p { max-width: 82vw; font-size: clamp(28px,min(9.45vw,5.05svh),56px); }
+  .scripture p:lang(ta) { max-width: 80vw; font-size:clamp(17px,min(5vw,3svh),31px); }
+  .scripture .rule { margin-block: 2.6svh 1.5svh; }
+  .scripture .next { margin-top: 1.5svh; }
+  .letter { padding: max(84px,11svh) 6vw 6svh; }
+  .letter::after { mask-image: linear-gradient(black,transparent 13% 87%,black); }
+  .stationery { width: min(100%,640px); padding: 3svh 4vw 1svh; background: #390e1cdd; }
+  .stationery h2 { font-size: clamp(21px,6.4vw,33px); }
+  .stationery p { font-size: clamp(16px,4.5vw,22px); }
+  .names h3 { font-size: clamp(24px,7.45vw,39px); }
+  .families :global(.blessing) { font-size: clamp(31px,8.9vw,54px); }
+}
+
+/* Two hinged leaves share a vanishing point at the centre of the letter. */
+.letter,.families,.events section { overflow: clip; }
+.stationery { --seal: clamp(68px,11.6svh,138px); padding-top: calc(clamp(18px,3svh,40px) + var(--seal)); }
+.crest {
+  position: absolute;
+  width: calc(var(--seal) * 1.66);
+  height: var(--seal);
+  z-index: 3;
+  left: 50%;
+  top: clamp(18px,3svh,40px);
+  translate: -50% 0;
+  cursor: pointer;
+}
+.gate {
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  display: flex;
+  pointer-events: none;
+  perspective: 1550px;
+}
+.gate i {
+  width: 50%;
+  background: url("./silk.webp") left center / 200% 100%;
+  border: 1px solid var(--gold);
+  outline: 1px solid var(--line);
+  outline-offset: -8px;
+  transform-origin: left center;
+  --angle: -114deg;
+  transform: rotateY(var(--angle));
+  opacity: 0;
+}
+.gate i + i {
+  --angle: 114deg;
+  transform-origin: right center;
+  background-position: right center;
+}
+.stationery[data-folded=true] .gate i { transform: rotateY(0); opacity: 1; }
+.stationery[data-folded=true] .crest { top: calc(50% - var(--seal) / 2); scale: 1.25; }
+.lamp { transform-origin: 50% 0; cursor: pointer; }
+.lamp[aria-pressed=false] { filter: grayscale(.7) brightness(.45); opacity: .6; }
+.scripture:has(.lamp[aria-pressed=false])::before { opacity: .18; }
+.scripture :is(blockquote,.translate,.next) { position:relative; }
+@media(prefers-reduced-motion:no-preference) {
+  .letter[data-staged]:not([data-present]):not(:focus-within) .stationery {
+    opacity: .25;
+    transform: perspective(1300px) translate3d(0,9%,-340px) rotateX(24deg);
+  }
+  .letter[data-staged]:not([data-present]):not(:focus-within) .gate i {
+    transition: none;
+    opacity: 1;
+    transform: rotateY(0);
+  }
+  .letter[data-staged]:not([data-present]):not(:focus-within) .crest {
+    transition: none;
+    top: calc(50% - var(--seal) / 2);
+    scale: 1.25;
+  }
+  .letter[data-present] .stationery[data-folded=false] > :global(#invitation-letter) {
+    animation: ink 1.16s ease-out;
+  }
+  @keyframes ink { 0%,38% { opacity:0; } }
+  .gate i { transition: transform 1.05s cubic-bezier(.38,0,.14,1),opacity .26s .76s; }
+  .stationery[data-folded=true] .gate i { transition: transform .85s cubic-bezier(.5,0,.2,1),opacity .22s; }
+  .letter[data-present] .stationery[data-folded=false] .gate i {
+    animation: part 1.4s cubic-bezier(.43,.04,.17,1) backwards;
+  }
+  .letter[data-present] .stationery { animation: liftCard 1.25s cubic-bezier(.2,.7,.2,1); }
+  .letter[data-present] .stationery[data-folded=false] .crest { animation: seal 1.36s ease-in-out; }
+  .crest { transition: top .78s ease-in-out,scale .65s,filter .35s; }
+  .crest:is(:hover,:focus-visible) { scale: 1.08; filter: brightness(1.24); }
+  .letter::before,.events section::before { transform-origin: center bottom; }
+  .letter[data-present]::before,.events section[data-present]::before { animation: approach 1.8s ease-out; }
+  .scripture[data-present] .lamp { animation: pendulum 2.5s ease-out; }
+  .lamp + .lamp { --swing: -1; }
+  .lamp,.scripture::before { transition: filter .6s, opacity .7s, rotate .7s; }
+  .lamp:hover { rotate: 3deg; }
+  .scripture[data-present] blockquote { animation: turnVerse .95s cubic-bezier(.16,.65,.25,1); }
+  .scripture[data-present] .rule,.families section[data-present] :global(.blessing)::after {
+    animation: extend .85s .25s backwards;
+  }
+  .families figure { --side: -1; }
+  .families figure + figure { --side: 1; }
+  .families figure[data-present] :global(.fam-img) { animation: medallion 1.15s cubic-bezier(.2,.65,.25,1); }
+  .families figure[data-present] figcaption { animation: revealFamily .96s .12s cubic-bezier(.18,.64,.26,1) backwards; }
+  .events section[data-present] > div, .book :global(#blessing[data-present]) > div:nth-child(2) {
+    animation: liftCard 1s ease-out;
+  }
+  .next svg,.families :global(.hook) svg { transition: translate .35s; }
+  :is(.next,.families :global(.hook)):hover svg { translate: 0 5px; }
+  @media(hover:hover) and (pointer:fine) {
+    .stationery {
+      transform: perspective(1500px) rotateY(calc(6deg * var(--dx,0))) rotateX(calc(-5deg * var(--dy,0)));
+      transition: transform .35s ease-out;
+    }
+  }
+  @keyframes part {
+    0%,18% { opacity: 1; transform:rotateY(0); }
+    67% { opacity: 1; }
+    100% { opacity:0; transform:rotateY(var(--angle)); }
+  }
+  @keyframes seal {
+    0%,16% { top: calc(50% - var(--seal) / 2); scale:1.25; }
+    48% { opacity: .1; transform: perspective(600px) rotateY(90deg); }
+    70% { opacity: .15; }
+    100% { transform: perspective(600px) rotateY(360deg); }
+  }
+  @keyframes liftCard {
+    from { opacity: .25; transform: perspective(1300px) translate3d(0,9%,-340px) rotateX(24deg); }
+  }
+  @keyframes approach { from { transform: scale(1.15); } }
+  @keyframes pendulum {
+    0% { transform: perspective(700px) rotateX(30deg) rotateZ(calc(-11deg * var(--swing,1))); }
+    29% { transform: rotateZ(calc(6deg * var(--swing,1))); }
+    55% { transform: rotateZ(calc(-3deg * var(--swing,1))); }
+    79% { transform: rotateZ(calc(1deg * var(--swing,1))); }
+    100% { transform: rotateZ(0deg); }
+  }
+  @keyframes turnVerse {
+    from { transform: perspective(1200px) translateZ(-220px) rotateY(-43deg); opacity: .1; }
+  }
+  @keyframes extend { from { transform: scaleX(.05); opacity: 0; } }
+  @keyframes medallion {
+    from { transform: perspective(700px) translateZ(-230px) rotateY(calc(var(--side) * 98deg)); opacity: .1; }
+  }
+  @keyframes revealFamily {
+    from { opacity: 0; transform: perspective(1100px) translateX(calc(15% * var(--side))) rotateY(calc(38deg * var(--side))); }
+  }
+}

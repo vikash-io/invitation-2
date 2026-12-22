@@ -1,0 +1,19 @@
+/* Shared by the app shell, overlay portals and standalone invitation scenes. */
+:root {
+  --cn-cream: #fffbf5;
+  --cn-wine: #7f2b40;
+  --cn-ink: #361e26;
+  --cn-champagne: #ffdaa3;
+  --cn-track: #f4e7df;
+  --cn-focus: #a9611c;
+}
+@media (forced-colors: none) {
+  :root, * { scrollbar-color: var(--cn-wine) var(--cn-track); }
+  /* Older WebKit versions support the pseudo-elements only. */
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar { width: 12px; height: 12px; }
+    ::-webkit-scrollbar-track { background: var(--cn-track); }
+    ::-webkit-scrollbar-thumb { background: var(--cn-wine); border: 3px solid var(--cn-track); border-radius: 12px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--cn-ink); }
+  }
+}

@@ -1,0 +1,4 @@
+*
+!entrypoint.sh
+!pb_hooks/
+!pb_hooks/*.pb.js

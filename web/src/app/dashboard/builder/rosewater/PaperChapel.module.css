@@ -1,0 +1,203 @@
+/* The cover owns the scroll position. The individual paper folds inherit it. */
+.crest,
+.popup {
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  translate: -50% -50%;
+}
+.crest {
+  width: min(20svh, 36vw);
+  top: 13.5%;
+  color: #ffdf9b;
+  filter: drop-shadow(0 2px 6px #0a131b) drop-shadow(0 0 9px #ffb35561);
+  opacity: calc(1 - var(--fold-ink, 0));
+}
+.crest svg,
+.foil,
+.popup svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.foil {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  color: #b78747;
+}
+.popup {
+  container-type: inline-size;
+  width: min(69svh, 98vw);
+  top: 58.7%;
+  aspect-ratio: 4 / 3;
+  opacity: var(--fold-book, 0);
+}
+.pages {
+  transform-origin: 400px 472px;
+  transform: scaleX(calc(0.64 + 0.36 * var(--fold-book, 0)))
+    scaleY(calc(0.09 + 0.91 * var(--fold-book, 0)));
+}
+.back,
+.church,
+.garden,
+.front {
+  transform-origin: 400px 420px;
+  transform: perspective(1300px) rotateX(calc((1 - var(--angle, 0)) * 89deg));
+  opacity: var(--angle, 0);
+}
+.back {
+  --angle: var(--fold-back);
+}
+.church {
+  --angle: var(--fold-church);
+}
+.garden {
+  --angle: var(--fold-garden);
+}
+.front {
+  transform-origin: 400px 478px;
+  --angle: var(--fold-church);
+}
+.door {
+  transform-origin: 342px 413px;
+  transform: perspective(980px) rotateY(calc(-111deg * var(--fold-doors, 0)));
+}
+.lit {
+  opacity: var(--fold-light, 0);
+}
+.flight {
+  transform-origin: 111px 171px;
+  transform: translate(
+      calc(286px * (1 - var(--fold-flight, 0))),
+      calc(196px * (1 - var(--fold-flight, 0)))
+    )
+    scale(calc(0.62 + 0.38 * var(--fold-flight, 0)));
+  opacity: var(--fold-flight, 0);
+}
+.inscription {
+  position: absolute;
+  inset: 80.7% 21% 7.3%;
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  gap: 0.46cqw;
+  opacity: var(--fold-light, 0);
+  color: #fff8e5;
+  font: 500 4.25cqw/1.08 var(--display);
+  white-space: nowrap;
+}
+.inscription strong {
+  font-weight: 600;
+}
+.inscription small {
+  font: 600 2.73cqw/1.25 var(--sans);
+  color: #ffd690;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+.inscription:lang(ta) strong,
+.inscription:lang(ta) small {
+  font: 500 3.22cqw/1.35 var(--sans);
+  letter-spacing: 0;
+}
+.inscription:lang(ta) small {
+  font-size: 2.8cqw;
+}
+.arc {
+  opacity: calc(3 * var(--fold-flight, 0) * (1 - var(--fold-flight, 0)));
+}
+.arc path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--fold-flight, 0));
+}
+@container (max-width: 368px) {
+  .front {
+    scale: 1.14 1.14;
+    transform-origin: 400px 522px;
+  }
+  .inscription {
+    scale: 1.14;
+  }
+}
+@container (max-width: 284px) {
+  .front {
+    scale: 1.34 1.43;
+    transform-origin: 400px 522px;
+  }
+  .inscription {
+    scale: 1.36;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .crest {
+    top: 16%;
+  }
+  .popup {
+    top: 55.8%;
+    width: min(64svh, 99vw);
+  }
+}
+@media (max-height: 640px) {
+  .crest {
+    display: none;
+  }
+  .popup {
+    width: min(65svh, 98vw);
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .popup {
+    top: 59%;
+    width: 64svh;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .crest svg {
+    animation: engrave 1.45s ease-out both;
+  }
+  .glint,
+  .twinkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: light 3s ease-in-out infinite;
+  }
+  .glint {
+    animation-duration: 4.8s;
+  }
+  .wing {
+    transform-origin: -10px 2px;
+    animation: feather 1.35s ease-in-out infinite alternate;
+  }
+  @keyframes feather {
+    to {
+      transform: rotate(-16deg) scaleY(0.44);
+    }
+  }
+  @keyframes light {
+    0%,
+    100% {
+      opacity: 0.27;
+      transform: scale(0.38);
+    }
+    45% {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+    65% {
+      opacity: 0.58;
+      transform: scale(0.65);
+    }
+  }
+  @keyframes engrave {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

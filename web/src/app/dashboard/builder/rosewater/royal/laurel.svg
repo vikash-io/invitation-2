@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 140" fill="#c6a46f">
+<defs><g id="leaf"><path d="M0 0Q-14 -7 -13 -21Q-2 -14 0 0M1 -4Q1 -17 9 -22Q9 -11 1 -4"/></g>
+<g id="branch"><path d="M64 133Q-5 109 21 38" stroke="#c6a46f" fill="none"/>
+<use href="#leaf" transform="translate(56 130) rotate(-59)"/><use href="#leaf" transform="translate(39 119) rotate(-44)"/><use href="#leaf" transform="translate(25 103) rotate(-25)"/><use href="#leaf" transform="translate(17 84) rotate(-9)"/><use href="#leaf" transform="translate(16 64) rotate(11)"/><path d="M18 49Q20 28 32 20Q31 35 18 49"/></g></defs>
+<use href="#branch"/><use href="#branch" transform="translate(174 0) scale(-1 1)"/></svg>

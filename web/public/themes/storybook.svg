@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="1100" viewBox="0 0 900 1100">
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#19172f"/><stop offset=".46" stop-color="#924067"/><stop offset=".65" stop-color="#ff9868"/><stop offset=".7" stop-color="#ffcc8d"/><stop offset=".71" stop-color="#ae5369"/><stop offset="1" stop-color="#161632"/>
+    </linearGradient>
+    <linearGradient id="gold"><stop stop-color="#a24a3f"/><stop offset=".5" stop-color="#ffdc95"/><stop offset="1" stop-color="#b45041"/></linearGradient>
+    <path id="spark" d="M0 -12Q1 0 10 0Q1 0 0 12Q-1 0 -10 0Q-1 0 0 -12" fill="#fff5c5"/>
+    <g id="tower">
+      <path fill="#f5ad6b" d="M-57 0v-165H57V0"/>
+      <path fill="#733147" d="M-44 0v-110q10 -46 22 0V0M-13 0v-110q13 -52 26 0V0M22 0v-110q10 -46 22 0V0"/>
+      <path fill="url(#gold)" d="M0 -264Q0 -242 32 -226Q77 -193 49 -166H-49Q-77 -193 -32 -226Q0 -242 0 -264"/>
+      <path stroke="#ffdf93" stroke-width="7" d="M-70 -160H70M0 -242v-38M-60 -141H60"/>
+      <circle cy="-265" r="7" fill="#ffeaa9"/>
+    </g>
+    <g id="palace">
+      <path fill="#94424d" d="M-400 0v-79h800V0"/>
+      <use xlink:href="#tower" transform="translate(-340) scale(.58)"/><use xlink:href="#tower" transform="translate(340) scale(.58)"/>
+      <use xlink:href="#tower" transform="translate(-210) scale(.82)"/><use xlink:href="#tower" transform="translate(210) scale(.82)"/>
+      <use xlink:href="#tower" transform="translate(-117) scale(.65)"/><use xlink:href="#tower" transform="translate(117) scale(.65)"/>
+      <use xlink:href="#tower" transform="scale(1.26)"/>
+      <path stroke="#ffdb96" stroke-width="8" d="M-425 0h850M-410 -19h820"/>
+    </g>
+  </defs>
+  <path fill="url(#dusk)" d="M0 0h900v1100H0z"/>
+  <circle cx="450" cy="620" r="220" fill="#ffca85" opacity=".26"/>
+  <circle cx="450" cy="620" r="195" fill="#ffde98"/>
+  <circle cx="450" cy="620" r="234" fill="none" stroke="#ffeeb0" stroke-width="2"/>
+  <path fill="#84405e" d="M0 430Q240 650 550 720L900 511V780H0"/>
+  <path fill="#512e50" d="M0 650Q430 855 900 550V780H0"/>
+  <use xlink:href="#palace" transform="translate(450 775)"/>
+  <use xlink:href="#palace" transform="translate(450 785) scale(1 -.78)" opacity=".32"/>
+  <path stroke="#ffe8aa" stroke-width="4" opacity=".68" d="M230 808h420M306 829h300M376 842h155M295 866h260M404 890h119M354 904h131M370 934h186M409 958h94"/>
+  <use xlink:href="#spark" x="292" y="170"/><use xlink:href="#spark" x="584" y="274"/><use xlink:href="#spark" x="104" y="358"/><use xlink:href="#spark" x="676" y="378"/>
+  <use xlink:href="#spark" x="455" y="349"/><use xlink:href="#spark" x="232" y="449"/>
+</svg>

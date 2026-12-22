@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Night · prototype</title>
+<link rel="stylesheet" href="/scrollbars.css">
+<style>
+  :root { --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif; }
+  html, body { margin: 0; background: #070a1c; color: #fff4dc; }
+  body { font-family: var(--serif); }
+  canvas#world { position: fixed; inset: 0; width: 100vw; height: 100svh; display: block; }
+  .track { height: 900svh; }
+  .copy { position: fixed; inset: 0; pointer-events: none; display: grid; place-items: center; text-align: center; padding: 0 8%; }
+  .copy > * { grid-area: 1 / 1; opacity: 0; transition: opacity .2s linear; }
+  .copy small { display: block; font: 600 12px/1.6 system-ui, sans-serif; letter-spacing: .32em; text-transform: uppercase; color: #ffd99a; }
+  .copy h1 { margin: .3em 0 .2em; font-weight: 500; font-size: clamp(48px, 12vw, 120px); line-height: 1; letter-spacing: -.02em; }
+  .copy h1 i { font-size: .55em; color: #f3b866; margin: 0 .12em; }
+  .copy p { margin: 0; font-size: clamp(19px, 4.6vw, 30px); }
+  .copy em { font-size: clamp(28px, 7vw, 58px); line-height: 1.15; max-width: 18ch; display: block; }
+  .copy > .sky { align-self: start; margin-top: 14svh; }
+  .glow { text-shadow: 0 2px 4px #05081a99, 0 0 32px #05081a; }
+  .copy button { pointer-events: auto; font: 600 15px system-ui, sans-serif; letter-spacing: .08em; color: #2a1606; background: linear-gradient(#ffe7b0, #f2b25e); border: 0; padding: 14px 28px; border-radius: 40px; margin-top: 22px; box-shadow: 0 0 40px #ffb85a88; cursor: pointer; }
+  #unused-badge { position: fixed; top: 14px; right: 14px; font: 600 11px system-ui, sans-serif; letter-spacing: .08em; color: #ffe9c2; background: #0b0d22b3; border: 1px solid #ffe2a855; padding: 7px 11px; border-radius: 20px; }
+  .hint { position: fixed; bottom: 28px; left: 0; right: 0; text-align: center; font: 600 11px system-ui, sans-serif; letter-spacing: .3em; color: #ffe6b8cc; transition: opacity .3s; }
+  [hidden] { display: none !important; }
+  #startup { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; background: #070a1c; }
+  #startup p { margin: 0; font-size: 22px; }
+  #startup button { padding: 10px 16px; border-radius: 22px; border: 1px solid #ffd99a; background: transparent; color: #ffd99a; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="track"></div>
+<div class="copy" hidden>
+  <div data-show="-1,0.13" class="glow">
+    <small>Together with their families</small>
+    <h1><span id="n1">Aria</span> <i>&amp;</i> <span id="n2">Kabir</span></h1>
+    <p>invite you to a night of lanterns</p>
+  </div>
+  <div data-show="0.18,0.32" class="glow sky"><em>Every light on the water carries a wish.</em></div>
+  <div data-show="0.38,0.52" class="glow sky">
+    <small>The wedding</small>
+    <p id="ldate" style="font-size:clamp(30px,7vw,54px);margin:.25em 0">14 February 2028</p>
+    <p id="lplace">Lakeside Castle · Udaipur</p>
+  </div>
+  <div data-show="0.58,0.72" class="glow sky">
+    <small>The celebrations</small>
+    <div id="lev"><p style="margin:.5em 0 .1em">Vows at the castle · 5:30 pm</p>
+    <p>Dinner by the water · 8:00 pm</p></div>
+  </div>
+  <div data-show="0.92,1.5" class="glow sky">
+    <em>Will you light one with us?</em>
+    <button type="button" id="release">Send your reply</button>
+  </div>
+</div>
+<div class="hint" hidden>SCROLL</div>
+<section id="startup" aria-label="Lantern Night">
+  <p role="status">Loading the lantern scene…</p>
+  <button id="quick-reply" type="button" hidden>Open RSVP</button>
+  <button id="retry" type="button" hidden>Try again</button>
+</section>
+<script>
+// Details from the invitation builder arrive as query parameters.
+(() => {
+  const q = new URLSearchParams(location.search), set = (id, v) => { if (v) document.getElementById(id).textContent = v; };
+  set("n1", q.get("a")); set("n2", q.get("b")); set("ldate", q.get("date")); set("lplace", q.get("place"));
+  const ev = q.getAll("ev").filter(Boolean);
+  if (ev.length) { const box = document.getElementById("lev"); box.replaceChildren(...ev.slice(0, 4).map((t) => { const p = document.createElement("p"); p.style.margin = ".35em 0"; p.textContent = t; return p; })); }
+  if (q.get("a") || q.get("b")) document.title = (q.get("a") || "") + " & " + (q.get("b") || "") + " · Lantern Night";
+})();
+</script>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/jsm/" } }
+</script>
+<script type="module">
+const panel = document.getElementById("startup");
+const reply = document.getElementById("quick-reply");
+reply.hidden = parent === window || new URLSearchParams(location.search).get("rsvp") !== "1";
+reply.onclick = () => parent.postMessage({ type: "lantern-rsvp" }, location.origin);
+try {
+  await import("./lake-scene.js");
+  panel.hidden = true;
+  document.querySelector(".copy").hidden = false;
+  document.querySelector(".hint").hidden = false;
+} catch {
+  panel.querySelector("[role=status]").textContent = "The lantern scene couldn’t load.";
+  const retry = document.getElementById("retry");
+  retry.hidden = false;
+  retry.onclick = () => location.reload();
+}
+</script>
+</body>
+</html>

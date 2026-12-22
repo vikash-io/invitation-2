@@ -1,0 +1,2165 @@
+.personal {
+  --wine: #782c40;
+  --bronze: #946337;
+  --ink: #4e242b;
+  --paper: #fff8ee;
+  --rose: #f5d8ce;
+  --sans: "DM Sans Variable", sans-serif;
+  --display: "Cormorant Garamond Variable", Georgia, serif;
+}
+.personal button {
+  cursor: pointer;
+}
+.personal :is(button, a):focus-visible {
+  outline: 3px solid #be5865;
+  outline-offset: 3px;
+}
+.personal .progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 12;
+  width: 100%;
+  height: 3px;
+  border: none;
+  appearance: none;
+  background: transparent;
+  color: var(--wine);
+}
+.progress::-webkit-progress-bar {
+  background: transparent;
+}
+.progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #8b2e44, #d69c57);
+}
+.progress::-moz-progress-bar {
+  background: var(--wine);
+}
+.nav {
+  position: fixed;
+  top: max(env(safe-area-inset-top), clamp(14px, 2.6vh, 32px));
+  left: clamp(14px, 3vw, 56px);
+  right: clamp(14px, 3vw, 56px);
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  z-index: 10;
+  pointer-events: none;
+  color: var(--wine);
+}
+.nav > * {
+  pointer-events: auto;
+}
+.nav button,
+.nav nav {
+  background: #fffaf1ef;
+  border: 1px solid #b98a5e75;
+  box-shadow: 0 4px 22px #5d292624;
+  backdrop-filter: blur(14px);
+}
+.nav button {
+  border-radius: 40px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 16px;
+  gap: 11px;
+  font: 600 13px var(--sans);
+  transition: background 0.26s;
+}
+.nav button:first-child {
+  margin-right: auto;
+  padding: 0 13px 0 19px;
+  color: var(--paper);
+  background: var(--wine);
+  box-shadow:
+    inset 0 0 0 3px var(--wine),
+    inset 0 0 0 4px #e7c58b82,
+    0 5px 18px #43182429;
+}
+.nav span {
+  font: 600 23px/1 var(--display);
+}
+.nav i {
+  font: italic 300 17px Spectral;
+  color: #fcd39c;
+}
+.nav button:last-child {
+  width: 44px;
+  padding: 0;
+}
+.nav nav {
+  position: absolute;
+  top: 54px;
+  left: 0;
+  padding: 9px;
+  border-radius: 18px;
+  width: max-content;
+  font: 500 15px var(--sans);
+  animation: arrive 0.35s both;
+}
+.nav nav a {
+  display: block;
+  padding: 13px 22px;
+  border-radius: 10px;
+}
+.nav nav a:hover,
+.nav button:hover:not(:first-child) {
+  background: #fae3d7;
+}
+.personal .story,
+.personal .album,
+.personal .events {
+  text-align: center;
+  padding: clamp(82px, 8vw, 144px) 7%;
+  position: relative;
+}
+.personal .album {
+  background:
+    radial-gradient(ellipse 65% 90%, #fffaf2 26%, #fff7ebed 70%, #f6dfcdda),
+    url("/themes/rosewater.webp") center/cover;
+}
+.personal .story {
+  background:
+    radial-gradient(ellipse at center, #fffaf2 20%, #fff7ebed 50%, #f6dfcd33),
+    url("/themes/rosewater.webp") center/100% 100%;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+}
+.personal .words {
+  max-width: 740px;
+  width: 100%;
+  padding: clamp(28px, 5vw, 62px) 6%;
+  background: #fffaf2e8;
+  border: 1px solid #bb915a90;
+  outline: 1px solid #c1915866;
+  outline-offset: 6px;
+  border-radius: 50% 50% 8px 8px/105px 105px 8px 8px;
+  box-shadow: 0 12px 46px #77381420;
+}
+.personal .album h2 {
+  font: 500 clamp(36px, 5.5vw, 78px)/1.1 var(--display);
+  color: var(--wine);
+  margin-bottom: 5svh;
+  letter-spacing: -0.04em;
+}
+.personal:lang(ta) .album h2 {
+  font: 500 clamp(20px, 3vw, 42px)/1.5 sans-serif;
+  letter-spacing: 0;
+}
+.personal .album {
+  overflow: clip;
+  min-height: 100svh;
+  padding-block: max(86px, 10svh) 7svh;
+  display: grid;
+  align-content: center;
+}
+.personal :global(.invitation.rosewater) section:global(.rw-chapter) {
+  padding-top: max(88px, 10svh);
+}
+.personal :global(.invitation.rosewater) section:focus {
+  outline: none;
+}
+.personal :global(.invitation.rosewater) section.travel {
+  max-width: none;
+  background:
+    linear-gradient(#fff7e8ec, #fbe0cff0),
+    url("/themes/rosewater-evening.webp") center/cover;
+}
+
+.personal .backPrint {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 4/5;
+  left: 0;
+  top: 0;
+  transform: translateX(43%) rotate(9deg) scale(0.88);
+  padding: 9px;
+  background: var(--paper);
+  border: 1px solid #bf9669;
+  border-radius: 7px;
+  box-shadow: 0 18px 38px #59273430;
+  transition: transform 0.55s;
+}
+.personal .backPrint img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.personal .backPrint:hover,
+.personal .backPrint:focus-visible {
+  transform: translateX(57%) rotate(12deg) scale(0.93);
+}
+.personal .portraits .frame {
+  left: -18%;
+}
+@media (max-width: 780px) {
+  .personal .story {
+    background-image:
+      radial-gradient(ellipse, #fffc, #fff2),
+      url("/themes/rosewater-portrait.webp");
+  }
+  .personal .portraits .frame {
+    left: -12%;
+  }
+  .personal .backPrint {
+    transform: translateX(25%) rotate(9deg) scale(0.88);
+  }
+  .personal .backPrint:hover,
+  .personal .backPrint:focus-visible {
+    transform: translateX(30%) rotate(12deg) scale(0.91);
+  }
+}
+.personal .portraits {
+  perspective: 1300px;
+  width: 100%;
+  max-width: min(440px, 46svh);
+  margin: auto;
+}
+.personal .frame {
+  display: block;
+  position: relative;
+  background: #fffaf2;
+  width: 100%;
+  padding: 12px;
+  border-radius: 50% 50% 5px 5px/40% 40% 5px 5px;
+  aspect-ratio: 4/5;
+  box-shadow:
+    0 0 0 1px #ba895d,
+    0 0 0 6px #fffaf0,
+    0 0 0 7px #c09a69,
+    0 24px 40px #50201336;
+  transform-style: preserve-3d;
+  transition: transform 0.42s;
+  transform: rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+  touch-action: pan-y pinch-zoom;
+}
+.frame > span {
+  display: block;
+  position: absolute;
+  inset: 11px;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #fbefdc;
+}
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  user-select: none;
+}
+.frame i,
+.switcher button,
+.zoom button {
+  display: grid;
+  place-content: center;
+  background: var(--paper);
+  color: var(--wine);
+  border-radius: 50%;
+  border: 1px solid #c6a17295;
+  width: 44px;
+  height: 44px;
+}
+.frame i {
+  position: absolute;
+  bottom: 22px;
+  right: 22px;
+  transform: translateZ(18px);
+}
+.personal .switcher {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 29px;
+  color: var(--wine);
+  font:
+    italic 400 17px/1.3 Spectral,
+    serif;
+}
+.switcher span {
+  min-width: 8em;
+}
+.personal .zoom {
+  padding: 0;
+  border: none;
+  background: transparent;
+  margin: auto;
+  max-width: 95vw;
+  max-height: 96svh;
+  overflow: visible;
+}
+.zoom::backdrop {
+  background: #230f18e8;
+  backdrop-filter: blur(8px);
+}
+.personal .zoom img {
+  width: auto;
+  max-width: 94vw;
+  max-height: 81svh;
+  margin: auto;
+  object-fit: contain;
+  border: 5px solid #fff8ee;
+}
+.zoom button:first-child {
+  z-index: 2;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+.personal .zoom button:last-child {
+  width: auto;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  border-radius: 24px;
+  gap: 14px;
+  margin: 12px auto 0;
+}
+.personal .words {
+  color: var(--ink);
+  scroll-margin: 72px;
+}
+.personal .words button {
+  margin: auto;
+  width: clamp(145px, 15vw, 214px);
+}
+.personal .words small {
+  display: block;
+  color: var(--bronze);
+  font: 500 12px var(--sans);
+  margin: 0 auto 24px;
+}
+.personal .words h2 {
+  font:
+    500 clamp(19px, 1.7vw, 27px)/1.32 Spectral,
+    serif;
+  text-wrap: balance;
+}
+.personal .words p {
+  font:
+    italic 400 clamp(16px, 1.35vw, 22px)/1.55 Spectral,
+    serif;
+  text-wrap: balance;
+  margin: 14px auto 24px;
+  color: #774d42;
+  max-width: 43ch;
+}
+.personal .words h3,
+.personal .places h3 {
+  color: var(--wine);
+  font: 600 clamp(36px, 4vw, 63px)/1.04 var(--display);
+  letter-spacing: -0.04em;
+}
+.words span {
+  font: 500 14px var(--sans);
+  color: var(--bronze);
+  letter-spacing: 0.08em;
+}
+.personal .words em {
+  display: block;
+  font:
+    italic 300 38px/1 Spectral,
+    serif;
+  color: #ac753c;
+  margin: 6px auto;
+}
+.personal .words .action,
+.personal .places .action,
+.personal .save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-decoration: none;
+  background: var(--wine);
+  border-radius: 40px;
+  color: #fff9ed;
+  font: 600 14px/1.4 var(--sans);
+  box-shadow: 0 7px 15px #59273420;
+  padding: 13px 22px;
+  min-height: 47px;
+  margin-top: 26px;
+  transition:
+    transform 0.35s,
+    box-shadow 0.35s;
+}
+.personal :is(.action, .save):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 23px #59273443;
+}
+.personal .eyebrow {
+  font: 600 12px/1.55 var(--sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #f5cc97;
+}
+.personal :is(.events) h2 {
+  font: 500 clamp(45px, 5.8vw, 96px)/1.04 var(--display);
+  letter-spacing: -0.045em;
+  margin-top: 12px;
+  text-wrap: balance;
+}
+.personal .places {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1120px;
+  margin: 54px auto 0;
+  perspective: 1400px;
+}
+.personal .events {
+  background: linear-gradient(#fff7e9 10%, #fde5d7 74%, #ffeede);
+  color: var(--wine);
+  --u: clamp(4.1px, 0.64vw, 6.3px);
+}
+.personal .events .eyebrow {
+  color: var(--bronze);
+}
+.personal .events :global(.cd) {
+  margin-top: 32px;
+}
+.personal .events :global(.cd-l) {
+  font-size: clamp(14px, 1.3vw, 19px);
+}
+.personal .places {
+  max-width: 996px;
+  gap: clamp(30px, 6vw, 92px);
+}
+.personal .places article {
+  padding: 11px 11px 35px;
+  background: var(--paper);
+  border: 1px solid #c79d75;
+  box-shadow:
+    0 16px 34px #7545281a,
+    inset 0 0 0 4px var(--paper),
+    inset 0 0 0 5px #e9ca9d;
+  transform-style: preserve-3d;
+  transition: transform 0.46s;
+  transform: rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+  border-radius: 250px 250px 4px 4px;
+}
+.personal .view {
+  aspect-ratio: 1.55;
+  position: relative;
+  margin-bottom: 23px;
+  border-radius: 240px 240px 0 0;
+  overflow: hidden;
+  background: url("/themes/church-altar.webp") center/cover;
+  border-bottom: 1px solid #c39359;
+}
+
+.personal .places article + article .view {
+  background: url("/themes/rosewater-evening.webp") 48% center/cover;
+}
+.personal .places h3 {
+  font-size: clamp(32px, 3.25vw, 52px);
+  transform: translateZ(15px);
+}
+.personal .places p {
+  font:
+    italic 400 clamp(17px, 1.6vw, 22px)/1.4 Spectral,
+    serif;
+  color: #975d35;
+  margin: 9px 0 20px;
+}
+.personal .places strong,
+.personal .places address {
+  display: block;
+  font:
+    500 clamp(16px, 1.5vw, 21px)/1.55 Spectral,
+    serif;
+  color: #5b3232;
+}
+.personal .places address {
+  font-size: 16px;
+  font-weight: 400;
+}
+.personal .save {
+  margin-top: 36px;
+  background: transparent;
+  border: 1px solid #965767;
+  color: var(--wine);
+  box-shadow: none;
+}
+.personal:lang(ta)
+  :is(.words, .places, .events)
+  :is(h2, h3, p:not([lang]), address, strong) {
+  font-family: sans-serif;
+  font-style: normal;
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+.personal:lang(ta) :is(.words, .places, .events) :is(h2, h3) {
+  font-size: clamp(20px, 2.2vw, 36px);
+}
+.personal:lang(ta) .words h2 {
+  font-size: 18px;
+}
+.personal:lang(ta) .eyebrow {
+  letter-spacing: 0;
+}
+.personal:lang(ta) :global(.verse) p {
+  font: 400 clamp(17px, 2.1vw, 28px)/1.75 sans-serif;
+}
+.personal :global(.verse) p {
+  text-wrap: balance;
+  font-size: clamp(24px, 3.6vw, 49px);
+}
+.personal :global(.hook):enabled {
+  pointer-events: auto;
+}
+.personal :global(.close-actions) button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.personal :global(.site-foot) {
+  scroll-margin-block-start: 100svh;
+}
+.personal :global(.rw-scenes) :global(.cue) {
+  animation-delay: 1.1s;
+}
+@media (max-width: 780px) {
+  .personal .places {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    max-width: 450px;
+  }
+  .personal .portraits {
+    width: min(78%, 340px);
+  }
+  .personal .words h3 {
+    font-size: clamp(32px, 9vw, 45px);
+  }
+  .personal .places {
+    gap: 28px;
+  }
+  .personal .events :global(.cd) {
+    margin-top: 24px;
+  }
+  .personal .events h2 {
+    font-size: clamp(38px, 9vw, 55px);
+  }
+  .personal .places address {
+    font-size: 14px;
+  }
+  .nav button {
+    height: 41px;
+    padding-inline: 13px;
+  }
+  .nav button:last-child {
+    width: 41px;
+  }
+  .personal .switcher {
+    gap: 9px;
+    font-size: 15px;
+  }
+}
+
+.flight {
+  z-index: 4;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  perspective: 850px;
+  transition: opacity 0.5s;
+}
+.personal :global(.cue-off) .flight {
+  opacity: 0;
+}
+.flight div {
+  width: clamp(43px, 5.8vw, 100px);
+  height: auto;
+  aspect-ratio: 2;
+  position: absolute;
+  left: 13%;
+  top: 23%;
+  transform-style: preserve-3d;
+}
+.flight div:nth-of-type(2) {
+  top: 62%;
+  left: 83%;
+  width: clamp(36px, 4.8vw, 72px);
+  animation-delay: -4s;
+}
+.flight div:nth-of-type(3) {
+  top: 16%;
+  left: 82%;
+  width: clamp(27px, 3vw, 47px);
+  animation-delay: -8s;
+}
+.flight span {
+  position: absolute;
+  inset: 0;
+  transform: rotateZ(26deg) rotateX(-27deg);
+  transform-style: preserve-3d;
+}
+.flight span::after {
+  content: "";
+  position: absolute;
+  left: 48%;
+  top: 26%;
+  height: 63%;
+  width: 4%;
+  border-radius: 50%;
+  background: #6d3729;
+}
+.flight span svg {
+  position: absolute;
+  width: 50%;
+  left: 50%;
+  top: 0;
+  transform-origin: 0% 50%;
+}
+.flight span svg:first-child {
+  scale: -1 1;
+}
+.shower {
+  position: fixed;
+  inset: 0;
+  perspective: 800px;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
+.shower i {
+  position: absolute;
+  width: 20px;
+  height: 15px;
+  border-radius: 80% 25% 75% 10%;
+  background: radial-gradient(
+    ellipse at 10% 20%,
+    #ffd3cd,
+    #ec8796 59%,
+    #a9284b
+  );
+  box-shadow:
+    inset 2px 2px 4px #ffd7d59a,
+    1px 2px 6px #943a4129;
+}
+.shower i:nth-child(3n) {
+  filter: hue-rotate(32deg);
+  scale: 0.66;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(html):has(.personal) {
+    scroll-behavior: smooth;
+  }
+  .flight div {
+    animation: glide 12s infinite ease-in-out alternate;
+  }
+  .flight span svg {
+    animation: wing 0.55s infinite alternate cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  .flight div:nth-of-type(2) span {
+    transform: rotateZ(-35deg) rotateX(-14deg);
+  }
+  .flight div:nth-of-type(2) span svg {
+    animation-delay: -0.29s;
+    animation-duration: 0.38s;
+  }
+  @keyframes glide {
+    0% {
+      transform: translate3d(0, 0, 30px) rotateZ(8deg);
+    }
+    34% {
+      transform: translate3d(4vw, -6vh, 52px) rotateZ(-26deg);
+    }
+    67% {
+      transform: translate3d(-5vw, 7vh, -120px) rotateZ(-65deg);
+    }
+    100% {
+      transform: translate3d(-1vw, 10vh, -20px) rotateZ(12deg);
+    }
+  }
+  @keyframes wing {
+    from {
+      transform: rotateY(-8deg);
+    }
+    to {
+      transform: rotateY(-69deg);
+    }
+  }
+  .personal .backPrint {
+    animation: fan 0.75s cubic-bezier(0.21, 0.85, 0.3, 1);
+  }
+  @keyframes fan {
+    from {
+      transform: translateZ(-120px) rotate(-7deg);
+      opacity: 0.2;
+    }
+  }
+  .personal .frame > span {
+    animation: turn 0.75s cubic-bezier(0.2, 0.7, 0.17, 1) both;
+  }
+  @keyframes turn {
+    from {
+      opacity: 0;
+      transform: perspective(850px) rotateY(-58deg) scale(0.9);
+    }
+  }
+  .story[data-show] .words > *,
+  .events[data-show] > h2,
+  .zoom[open] img {
+    animation: arrive 0.92s both;
+  }
+  .story[data-show] .words > div {
+    animation-delay: 0.18s;
+  }
+  .album[data-show] .portraits,
+  .places article[data-show] .view {
+    animation: unfold 1.2s cubic-bezier(0.2, 0.6, 0.15, 1) both;
+    transform-origin: 50% 100%;
+  }
+  @keyframes unfold {
+    from {
+      transform: perspective(930px) rotateX(42deg) scale(0.92);
+      opacity: 0;
+    }
+  }
+  @keyframes gold {
+    0%,
+    14% {
+      opacity: 0;
+    }
+    70%,
+    100% {
+      opacity: 0.86;
+    }
+  }
+  .view > span {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 53%, #ffeb9e7a, transparent 50%);
+    mix-blend-mode: screen;
+    animation: gold 3s infinite alternate;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flight,
+  .personal
+    :global(.invitation.rosewater)
+    :global(.close-actions)
+    .showerButton {
+    display: none;
+  }
+  .personal
+    :global(.invitation.rosewater)
+    :global(.rw-scenes)
+    :global(.closing)
+    :global(.close-actions) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .personal
+    :global(.invitation.rosewater)
+    :global(.rw-scenes)
+    :global(.close-actions)
+    a {
+    grid-column: auto;
+  }
+  .personal * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.dismiss {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: #41132b18;
+}
+.personal :global(.rw-scenes) :global(.close-names) {
+  font-size: calc(9.6 * var(--u));
+  line-height: 1.05;
+}
+.personal :global(.rw-scenes) :global(.close-kicker) {
+  font-size: calc(4.35 * var(--u));
+  max-width: 87%;
+}
+.personal :global(.rw-scenes) :global(.close-date) {
+  font-size: calc(4 * var(--u));
+  line-height: 1.25;
+}
+.personal :global(.rw-scenes) :global(.close-verse) {
+  font-size: calc(3.8 * var(--u));
+}
+.personal:lang(ta) :global(.rw-scenes) :global(.close-kicker) {
+  font: 500 calc(3.75 * var(--u))/1.65 sans-serif;
+  max-width: 90%;
+}
+.personal:lang(ta) :global(.rw-scenes) :global(.close-date) {
+  font: 500 calc(3.55 * var(--u))/1.6 sans-serif;
+}
+.personal:lang(ta)
+  :global(.rw-scenes)
+  :is(:global(.where), :global(.together)) {
+  letter-spacing: 0;
+}
+.personal :global(.rw-scenes) :global(.verse) p {
+  max-width: min(26ch, 80vw);
+}
+.personal .words:has(button:disabled) small {
+  display: none;
+}
+@media (max-width: 780px) {
+  .flight div {
+    left: 6%;
+    top: 19%;
+  }
+  .flight div:nth-of-type(2) {
+    left: 89%;
+    top: 54%;
+  }
+  .flight div:nth-of-type(3) {
+    left: 81%;
+    top: 14%;
+  }
+  .personal :global(.rw-scenes) :global(.closing) :global(.cl-pin) {
+    background-size:
+      cover,
+      100% 100%;
+  }
+}
+@media (max-height: 660px) {
+  .personal :global(.rw-scenes) :global(.together) {
+    font-size: 10px;
+  }
+  .personal :global(.rw-scenes) :global(.when) {
+    font-size: min(18px, 4.6vw);
+    margin-top: 8px;
+  }
+  .personal :global(.rw-scenes) :global(.invite) {
+    font-size: 15px;
+  }
+  .personal :global(.rw-scenes) :global(.where) {
+    margin-top: 3px;
+  }
+  .personal :global(.rw-scenes) :global(.rw-rings) {
+    width: 70px;
+    margin-bottom: 5px;
+  }
+  .personal :global(.rw-scenes) :global(.names) {
+    margin: 6px 0;
+  }
+  .personal :global(.rw-scenes) :global(.names) :global(.n) {
+    font-size: min(10svh, 18vw);
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .personal :global(.rw-scenes) :global(.names) :global(.n) {
+    font-size: min(15svh, 9vw);
+  }
+  .personal :global(.rw-scenes) :global(.names) {
+    flex-direction: row;
+    gap: 12px;
+  }
+  .personal :global(.rw-scenes) :global(.rw-rings) {
+    display: none;
+  }
+  .personal :global(.rw-scenes) :global(.when)::before {
+    display: none;
+  }
+  .personal :global(.rw-scenes) :global(.verse) p {
+    font-size: 18px;
+    max-width: 40ch;
+  }
+  .personal :global(.rw-scenes) :global(.close-actions) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .personal :global(.opening) :global(.cue) {
+    opacity: 1;
+  }
+  .personal :global(.rw-scenes) :global(.site-foot) {
+    scroll-margin-top: 74svh;
+  }
+}
+
+.nav nav {
+  max-height: calc(100svh - 80px);
+  overflow-y: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .personal :global(.opening) :global(.verse) {
+    min-height: 100svh;
+  }
+  .personal :global(.opening) :global(.cue) {
+    translate: -50% 0;
+  }
+}
+.personal :global(.opening) :global(.verse) :global(.heart) {
+  pointer-events: none;
+}
+.personal :global(.invite-env[data-unfolding]) [data-unseal] {
+  visibility: hidden;
+}
+.personal .words button:disabled {
+  cursor: default;
+}
+.personal .words button {
+  touch-action: pan-y pinch-zoom;
+}
+
+.personal .nav .tour {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  gap: 8px;
+  background: #fffaf1f5;
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+.personal .tour span {
+  font: 600 13px var(--sans);
+}
+.personal .nav .tour[data-playing="true"] {
+  background: var(--wine);
+  color: var(--paper);
+}
+.personal .nav .tour[data-playing="true"]:hover {
+  background: #632035;
+}
+.personal .nav nav {
+  max-height: min(74svh, 670px);
+  overscroll-behavior: contain;
+}
+.personal .nav nav a {
+  padding-block: 10px;
+}
+.personal .nav nav a[aria-current] {
+  background: #f6decc;
+}
+.personal .nav nav a[aria-current]::after {
+  content: "✦";
+  margin-left: 12px;
+  color: var(--bronze);
+}
+.personal .words .eyebrow {
+  font: 600 12px/1.5 var(--sans);
+  color: #955728;
+  letter-spacing: 0.2em;
+  margin: 0 auto 4px;
+}
+.personal
+  :global(.invitation.rosewater)
+  :global(.rw-scenes)
+  :global(.cpin)
+  :global(.rw-picture) {
+  filter: none;
+  object-position: center 20%;
+}
+.personal .relatives > div {
+  margin-top: min(1.6svh, 18px);
+}
+.personal .relatives .eyebrow {
+  color: #ffda9d;
+  display: block;
+  font-size: clamp(10px, 1.3svh, 13px);
+  margin-bottom: 0.4em;
+  letter-spacing: 0.155em;
+}
+.personal .relatives p {
+  font:
+    400 clamp(15px, 2.25svh, 24px)/1.32 Spectral,
+    serif;
+}
+.personal :global(.invitation.rosewater) :global(.rpin) :global(.r-actions) {
+  display: flex;
+  justify-content: center;
+}
+.personal :global(.invitation.rosewater) :global(.rpin) :global(.r-time) {
+  font:
+    italic 400 clamp(20px, 3vw, 36px)/1.2 Spectral,
+    serif;
+}
+.personal
+  :global(.invitation.rosewater)
+  :global(.rw-scenes)
+  :global(.close-actions) {
+  width: min(95vw, 660px);
+  grid-template-columns: repeat(3, 1fr);
+}
+.personal :global(.invitation.rosewater) :global(.close-actions) :global(.btn) {
+  justify-content: center;
+}
+.personal
+  :global(.invitation.rosewater)
+  :global(.rw-scenes)
+  :global(.opin)
+  :global(.o-name) {
+  text-wrap: balance;
+}
+.personal
+  :global(.invitation.rosewater)
+  :global(.rw-scenes)
+  :global(.opin)
+  :global(.o-list) {
+  gap: 35px;
+}
+.personal :global(.invitation.rosewater) :global(.epin) [data-unseal] {
+  position: absolute;
+  z-index: 8;
+  width: 20%;
+  aspect-ratio: 1;
+  top: 69%;
+  left: 50%;
+  translate: -50% -50%;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+/* Make the whole envelope tappable while the reply card is tucked away. */
+.personal [data-unseal]::before {
+  content: "";
+  position: absolute;
+  inset: -95% -150% -54%;
+}
+.personal :global(.invitation.rosewater) :global(.epin) [data-unseal]::after {
+  content: "";
+  position: absolute;
+  inset: 19%;
+  border-radius: 50%;
+  border: 2px solid #fff7d9;
+  animation: seal 1.8s infinite;
+}
+.personal :global(.invitation.rosewater) :global(.epin) [data-lifted]::after {
+  display: none;
+}
+@keyframes seal {
+  to {
+    scale: 1.48;
+    opacity: 0;
+  }
+}
+.personal
+  :global(.invitation.rosewater)
+  :global(.rw-scenes)
+  :global(.env-head) {
+  top: max(74px, 10svh);
+}
+.personal :global(.invitation.rosewater) :global(.rw-scenes) :global(.h-head) {
+  top: max(74px, 10svh);
+}
+/* Keep the arch below the date even on wide displays. */
+.personal :global(.reception[data-landing] .rl-arch) {
+  top: 0;
+  max-width: 150svh;
+  margin-inline: auto;
+}
+.personal :global(.reception[data-landing] .rl-lights) {
+  translate: 0 -12svh;
+}
+@media (prefers-reduced-motion: reduce) {
+  .personal
+    :global(.invitation.rosewater .reception[data-landing] .rw-evening) {
+    display: none;
+  }
+  .personal :global(.invitation.rosewater .reception[data-landing] .rpin) {
+    height: auto;
+    padding-block: 73svh 32px;
+  }
+  .personal :global(.reception[data-landing] .rlayer) {
+    height: 112svh;
+  }
+  .personal :global(.invitation.rosewater .reception[data-landing] .r-card) {
+    position: relative;
+    inset: auto;
+    translate: none;
+    margin: auto;
+  }
+}
+.personal :global(.invitation.rosewater) :global(.rw-scenes) :global(.r-head) {
+  padding-top: max(74px, 10svh);
+}
+.personal :global(.invitation.rosewater) :global(#rsvp .guest-reply) {
+  scroll-margin-top: max(86px, 10svh);
+}
+.personal :global(.invitation.rosewater) :global(#rsvp.rw-chapter) {
+  padding-top: max(90px, 12svh);
+}
+
+.personal :global(.invitation) .travel p {
+  max-width: 52ch;
+  margin: auto;
+  text-wrap: balance;
+}
+.personal .route {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  justify-content: center;
+  margin: 30px auto 10px;
+  color: var(--wine);
+  font: 600 clamp(20px, 2.8vw, 36px)/1.15 var(--display);
+}
+.route svg {
+  flex-shrink: 0;
+  color: var(--bronze);
+}
+.personal :global(.invitation) .travel a {
+  display: inline-flex;
+  background: var(--wine);
+  border-radius: 40px;
+  font: 600 14px var(--sans);
+  color: var(--paper);
+  text-decoration: none;
+  padding: 15px 24px;
+}
+.personal:lang(ta)
+  :global(.invitation.rosewater)
+  :global(.rpin)
+  :global(.r-time),
+.personal:lang(ta) .route {
+  font: 500 clamp(15px, 2.2vw, 28px)/1.55 sans-serif;
+}
+.personal:lang(ta) .relatives .eyebrow {
+  letter-spacing: 0;
+}
+@media (max-width: 899px) {
+  .personal
+    :global(.invitation.rosewater)
+    :global(.rw-scenes)
+    :global(.cpin)
+    :global(.person) {
+    top: max(74px, 13svh);
+  }
+  .personal
+    :global(.invitation.rosewater)
+    :global(.rw-scenes)
+    :global(.cpin)
+    :global(.parents) {
+    font-size: clamp(12px, 3.5vw, 16px);
+  }
+  .personal :global(.invitation.rosewater) :global(.rw-scenes) :global(.cpin) {
+    --fig-h: 62svh;
+  }
+}
+@media (max-width: 700px) {
+  .personal .nav .tour {
+    padding-inline: 0;
+    width: 42px;
+  }
+  .personal .tour span {
+    display: none;
+  }
+  .personal .relatives p {
+    font-size: clamp(14px, min(3.9vw, 2.2svh), 18px);
+  }
+  .personal .relatives > div {
+    margin-top: 1.2svh;
+  }
+  .personal .relatives .eyebrow {
+    font-size: 10px;
+    margin-bottom: 0.12em;
+    letter-spacing: 0.09em;
+  }
+  .personal
+    :global(.invitation.rosewater)
+    :global(.rw-scenes)
+    :global(.close-actions) {
+    width: 82vw;
+    grid-template-columns: 1fr 1fr;
+  }
+  .personal :global(.invitation.rosewater) :global(.close-actions) a {
+    grid-column: 1/-1;
+  }
+  .personal .route {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .personal
+    :global(.invitation.rosewater)
+    :global(.rw-scenes.js)
+    :is(:global(.couple), :global(.families), :global(.order)) {
+    height: 175svh;
+  }
+
+  .personal
+    :global(.invitation.rosewater)
+    :global(.rw-scenes.js)
+    :global(.invite-env) {
+    height: 226svh;
+  }
+  .personal :global(.rw-chapter)[data-show] > *,
+  .personal details[open] > p {
+    animation: arrive 0.7s both;
+  }
+  .personal :global(.rw-chapter)[data-show] > *:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  .personal :global(.rw-chapter)[data-show] > *:nth-child(3) {
+    animation-delay: 0.17s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .personal .nav .tour,
+  .personal [data-unseal] {
+    display: none;
+  }
+}
+
+.personal [data-unseal] span {
+  position: absolute;
+  top: calc(100% + 8svh);
+  left: 50%;
+  translate: -50% 0;
+  background: var(--wine);
+  color: var(--paper);
+  border-radius: 32px;
+  font: 500 14px var(--sans);
+  white-space: nowrap;
+  padding: 12px 20px;
+  box-shadow: 0 5px 16px #55221630;
+}
+@media (max-height: 700px) {
+  .personal .relatives .eyebrow {
+    font-size: 9px;
+  }
+  .personal .relatives p {
+    font-size: 12px;
+  }
+  .personal .relatives > div {
+    margin-top: 0.75svh;
+  }
+}
+
+.personal :global(.invitation.rosewater) :global(.opin) :global(.o-wrap) {
+  width: min(94%, 530px);
+  --mid: clamp(48px, 8svh, 80px);
+}
+.personal :global(.opin) :global(.o-list) {
+  display: grid;
+}
+.personal :global(.opin) :global(.o-list) :global(.o-item) {
+  padding: 0 0 0 2em;
+  min-height: calc(2 * var(--mid));
+  align-items: stretch;
+}
+.personal :global(.opin) :global(.o-item) a {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 24px);
+  text-decoration: none;
+  color: var(--wine);
+  text-align: left;
+  padding: 12px clamp(10px, 2.4vw, 30px);
+  background: linear-gradient(110deg, #fffbf4, #fff3e5);
+  border: 1px solid #c997666e;
+  border-radius: 10px;
+  box-shadow:
+    0 10px 27px #65283214,
+    inset 0 0 0 4px #fffbf4,
+    inset 0 0 0 5px #cb98614d;
+  transition:
+    transform 0.45s,
+    box-shadow 0.45s;
+}
+.personal :global(.opin) :global(.o-item) a:hover {
+  transform: translateX(5px);
+  box-shadow: 0 12px 30px #65283229;
+}
+.personal :global(.opin) :global(.o-item) a svg {
+  flex: none;
+  color: var(--bronze);
+  stroke-width: 1.2;
+  width: clamp(22px, 4vw, 38px);
+  height: auto;
+}
+.personal :global(.opin) :global(.o-item) a svg:last-child {
+  margin-left: auto;
+  width: 18px;
+}
+.personal :global(.opin) :global(.o-item) a span {
+  font:
+    italic 400 clamp(14px, 2vw, 19px)/1.36 Spectral,
+    serif;
+}
+.personal :global(.opin) :global(.o-item) a small {
+  display: block;
+  font: 600 clamp(11px, 1.45vw, 14px)/1.45 var(--sans);
+  color: var(--bronze);
+}
+.personal :global(.opin) :global(.o-item) a strong {
+  display: block;
+  font: 600 clamp(21px, 3.3vw, 38px)/1.1 var(--display);
+  margin: 4px auto;
+}
+.personal:lang(ta) :global(.opin) :global(.o-item) a strong {
+  font: 500 clamp(16px, 2vw, 25px)/1.55 sans-serif;
+}
+.personal:lang(ta) :global(.opin) :global(.o-item) a span {
+  font: 400 clamp(12px, 1.6vw, 17px)/1.5 sans-serif;
+}
+.personal :global(.invitation.rosewater) :global(.opin) {
+  padding-block: 10svh;
+}
+@media (max-width: 380px) {
+  .personal .nav .tour {
+    position: static;
+    translate: none;
+  }
+  .personal .nav {
+    gap: 6px;
+  }
+  .personal .nav button[lang] {
+    padding-inline: 10px;
+  }
+  .personal .switcher span {
+    min-width: 0;
+  }
+  .personal .switcher button {
+    flex-shrink: 0;
+  }
+}
+
+/* Illustrated programme and its two snap points on phones. */
+.personal .events {
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at top, #fffaf0 15%, transparent 74%),
+    linear-gradient(125deg, #fdf0dc, #f9dece 70%, #f3c6ae);
+}
+.personal .events:before,
+.personal .events:after {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  aspect-ratio: 1;
+  width: min(27vw, 340px);
+  pointer-events: none;
+  background: url("/themes/rosewater-bells.webp") top left/contain no-repeat;
+}
+.personal .events:after {
+  left: auto;
+  right: 0;
+  scale: -1 1;
+}
+.personal .places .view {
+  background: url("/themes/rosewater-chapel.webp") center bottom/cover;
+}
+.personal .places article {
+  position: relative;
+}
+.personal .places article:after {
+  content: "✝";
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  translate: -50% 0;
+  width: 36px;
+  height: 36px;
+  border: 3px double #fadd9d;
+  border-radius: 50%;
+  color: #ffe4ac;
+  font-size: 17px;
+  background: radial-gradient(circle at 30% 20%, #c57a45, #794119 80%);
+  box-shadow: 0 4px 6px #60271645;
+}
+.personal .events .save {
+  margin-top: 54px;
+}
+.venueSwitch,
+.drift {
+  display: none;
+}
+.personal :global(.invitation.rosewater) :global(#rsvp.rw-chapter) {
+  background:
+    linear-gradient(90deg, #fff1db75, #fff9f1ea 30% 70%, #fff1db75),
+    url("/themes/rosewater-portrait.webp") center/100% 100%;
+  max-width: none;
+  padding-bottom: 100px;
+}
+.personal :global(.invitation.rosewater) :global(#rsvp .guest-reply form) {
+  box-shadow:
+    0 20px 48px #70361b1c,
+    inset 0 0 0 6px #fffaf1,
+    inset 0 0 0 7px #bc965d75;
+}
+.personal :global(.invitation.rosewater) :global(#rsvp .guest-reply) {
+  max-width: 660px;
+  margin: auto;
+}
+@media (max-width: 780px) {
+  .personal .events {
+    padding-top: 96px;
+    padding-inline: 0;
+  }
+  .personal .events h2 {
+    margin-inline: 7vw;
+  }
+  .personal .events:before,
+  .personal .events:after {
+    width: 35vw;
+  }
+  .personal .venueSwitch {
+    display: inline-flex;
+    gap: 4px;
+    background: #fff9efc7;
+    border: 1px solid #be905e80;
+    border-radius: 35px;
+    padding: 4px;
+    margin-top: 26px;
+    max-width: 94vw;
+  }
+  .personal .venueSwitch button {
+    border: 0;
+    border-radius: 30px;
+    padding: 11px 15px;
+    min-height: 43px;
+    font: 600 13px var(--sans);
+    transition:
+      background 0.35s,
+      color 0.35s;
+  }
+  .personal .venueSwitch button[aria-pressed="true"] {
+    background: #673723;
+    color: #fff9eb;
+  }
+  .personal .places {
+    margin: 6px auto 0;
+    display: flex;
+    gap: 5vw;
+    padding: 24px 9vw 46px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    max-width: none;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .personal .places article {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    max-width: 100%;
+  }
+  .personal .events .save {
+    margin-top: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drift {
+    display: block;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 7;
+    overflow: hidden;
+    perspective: 920px;
+  }
+  .drift i {
+    position: absolute;
+    top: -18px;
+    opacity: 0;
+    width: 11px;
+    height: 8px;
+    background: linear-gradient(130deg, #ffcda2, #be4b45);
+    border-radius: 90% 10% 80% 15%;
+    animation: fall linear infinite;
+  }
+  .drift i:nth-child(3n) {
+    width: 16px;
+    filter: blur(1px);
+  }
+  @keyframes fall {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    15%,
+    82% {
+      opacity: 0.6;
+    }
+    40% {
+      transform: translate3d(4vw, 42vh, 80px) rotate(150deg) rotateX(114deg);
+    }
+    100% {
+      transform: translate3d(-4vw, 112vh, 0) rotate(425deg) rotateX(380deg);
+    }
+  }
+}
+
+/* The painted faces turn over to reveal the corresponding photograph. */
+.personal :global(.rw-pair .couple-figure) {
+  perspective: 860px;
+  pointer-events: auto;
+}
+.personal :global(.rw-pair .rw-flip) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.3, 0.05, 0.2, 1);
+}
+.personal :global(.rw-flip:focus-visible) {
+  outline-offset: -6px;
+}
+.personal :global(.rw-flip[aria-pressed="true"]) {
+  transform: rotateY(180deg);
+}
+.personal :global(.rw-flip span) {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: radial-gradient(
+    ellipse at 45% 25%,
+    #fff8e2,
+    #f2d1b2 60%,
+    #c4856a
+  );
+}
+.personal :global(.rw-flip span:last-child) {
+  transform: rotateY(180deg);
+}
+.personal
+  :global(
+    .invitation.rosewater
+      .rw-hero
+      .rw-scenes
+      .couple
+      .rw-pair
+      .rw-flip
+      span:first-child
+      img
+  ) {
+  width: 234%;
+  top: -22%;
+  left: -7%;
+}
+.personal
+  :global(
+    .invitation.rosewater
+      .rw-hero
+      .rw-scenes
+      .couple
+      .rw-pair
+      .person-groom
+      .rw-flip
+      span:first-child
+      img
+  ) {
+  width: 202%;
+  left: -80%;
+  top: 5%;
+}
+.personal :global(.rw-pair .rw-hint) {
+  font:
+    italic 400 clamp(14px, 2svh, 20px)/1.4 Spectral,
+    serif;
+  color: #774331;
+  margin-top: 3svh;
+}
+.personal :global(.rw-pair .rw-hint:lang(ta)) {
+  font: 400 13px/1.6 sans-serif;
+}
+.personal :global(.fpin .fam-medallion) {
+  position: relative;
+  overflow: hidden;
+}
+.personal :global(.fpin .fam-medallion img) {
+  position: absolute;
+  width: 275%;
+  max-width: none;
+  height: auto;
+  left: -19%;
+  top: -86%;
+}
+.personal :global(.fam-medallion[data-side="1"] img) {
+  left: -114%;
+  top: -37%;
+}
+.personal .relatives .memorial p {
+  font-style: italic;
+  color: #ffdda5;
+}
+.personal .relatives .memorial .eyebrow::before {
+  content: "✝ ";
+  color: #f7c27d;
+}
+.personal .route small {
+  display: block;
+  margin-top: 8px;
+  font:
+    400 clamp(15px, 1.28vw, 19px)/1.55 Spectral,
+    serif;
+  color: #774334;
+}
+.personal .route span {
+  flex: 1;
+}
+.personal .route {
+  max-width: 890px;
+  margin-bottom: 32px;
+}
+.personal :global(.invitation.rosewater) section.travel {
+  background:
+    linear-gradient(#fff8ebed, #fdeedfd9),
+    url("/themes/rosewater-evening.webp") center/cover;
+  padding: max(12svh, 88px) 6vw;
+}
+.personal :global(.invitation.rosewater #faq) {
+  padding-bottom: max(70px, 10svh);
+}
+.personal :global(.invitation.rosewater #faq details[open]) {
+  background: #fffaf3;
+}
+
+.personal .places article[data-show] .view {
+  animation-duration: 0.74s;
+}
+.personal .nav nav {
+  z-index: 2;
+}
+.personal .events {
+  padding-top: max(96px, 12svh);
+}
+.personal :global(.invitation.rosewater .rw-scenes .couple .rw-pair) {
+  --frame: min(36cqw, 32svh);
+}
+@media (max-width: 700px) {
+  .personal :global(.invitation.rosewater .rw-scenes .couple .rw-pair) {
+    --frame: min(41cqw, 29svh);
+  }
+}
+.personal :global(.invitation.rosewater .rw-scenes .r-head) {
+  background: linear-gradient(#371324dd, transparent);
+}
+.personal :global(.invitation.rosewater .rw-scenes .r-note) {
+  color: #fff5df;
+}
+.personal :global(.invitation.rosewater .rw-scenes .r-title) {
+  color: #fff7e8;
+}
+.personal :global(.invitation.rosewater .rw-scenes .rw-stationery button) {
+  text-decoration: none;
+}
+
+.personal .album {
+  background:
+    radial-gradient(#fffdf3ed, #fff6e8a6),
+    url("./stationery.webp") center/cover;
+}
+.personal .album .frame {
+  transform-origin: 5% 50%;
+}
+.personal .album .frame > span {
+  transform-origin: 0 50%;
+}
+.personal :global(.rw-scenes .rw-drapes) {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+}
+.personal :global(.rw-drapes i) {
+  flex: 1;
+  transform-origin: left;
+  background:
+    linear-gradient(#52112d80, transparent 44%, #33061957),
+    repeating-linear-gradient(
+      90deg,
+      #54162c,
+      #a55262 6%,
+      #8a3b52 11%,
+      #55152e 16%
+    );
+  border-right: 4px double #f1c290;
+  box-shadow: 0 0 25px #31071966;
+}
+.personal :global(.rw-drapes i + i) {
+  transform-origin: right;
+  border-right: none;
+  border-left: 4px double #f1c290;
+}
+.personal :global(.rw-aisle) {
+  position: absolute;
+  inset: 0;
+  perspective: 580px;
+  perspective-origin: center 47%;
+}
+.personal :global(.rw-aisle div) {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.personal :global(.rw-aisle i) {
+  position: absolute;
+  left: 18%;
+  bottom: 12%;
+  height: 15%;
+  width: min(2vw, 20px);
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ab7242, #fff4ba 60%, #e59b48);
+  box-shadow: 0 -12px 50px #ff9a33ba;
+}
+.personal :global(.rw-aisle i + i) {
+  left: auto;
+  right: 18%;
+}
+.personal :global(.rw-aisle i::before) {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 15%;
+  width: 70%;
+  aspect-ratio: 0.44;
+  background: linear-gradient(#fda82a, #fff8c5);
+  border-radius: 75% 20% 60% 55%;
+  box-shadow:
+    0 0 12px 5px #ffce67ac,
+    0 0 36px 10px #ffad3f9e;
+}
+.personal :global(.rw-aisle i::after) {
+  content: "";
+  position: absolute;
+  top: 90%;
+  left: -50%;
+  width: 200%;
+  height: 130%;
+  background: linear-gradient(90deg, #784722, #e4ae57, #5e321e);
+  clip-path: polygon(0 0, 100% 0, 60% 15%, 60% 100%, 40% 100%, 40% 15%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .personal :global(.rw-aisle i::before),
+  .personal :global(.flame-lit path) {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: flicker 1.3s ease-in-out infinite alternate;
+  }
+  .personal :global(.rw-aisle i + i::before),
+  .personal :global(.flame-lit path:nth-child(even)) {
+    animation-delay: -0.73s;
+  }
+  @keyframes flicker {
+    0%,
+    100% {
+      transform: skewX(-6deg) scaleY(0.9);
+    }
+    32% {
+      transform: skewX(7deg) scaleY(1.08);
+    }
+    74% {
+      transform: skewX(-4deg) scaleY(0.95);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .personal :global(.rw-pair .rw-flip) {
+    transition: none;
+  }
+  .personal :global(.rw-scenes .rw-drapes) {
+    display: none;
+  }
+}
+
+/* Shorter scroll distances for Elaine and Joel's illustrated chapters. */
+@media (prefers-reduced-motion: no-preference) {
+  .personal[data-concise] :global(.invitation.rosewater) :global(.rw-scenes.js)
+    :is(:global(.couple), :global(.families), :global(.closing)) { height: 145svh; }
+  .personal[data-concise] :global(.invitation.rosewater) :global(.rw-scenes.js)
+    :is(:global(.holy), :global(.reception)) { height: 175svh; }
+}
+
+.personal[data-concise] .album {
+  background:
+    radial-gradient(ellipse at 50% 44%, #aa5263a6, #54132be8 65%, #290b1cc9),
+    url("./stationery.webp") center/cover;
+  background-blend-mode: multiply;
+  isolation: isolate;
+  padding-block: max(80px, 10svh) 5svh;
+}
+.personal[data-concise] .album h2 {
+  color: #fff0ce;
+  margin-bottom: 4svh;
+}
+.personal[data-concise] .portraits {
+  --photo-height: min(52svh, 115vw);
+  width: 100%;
+  max-width: min(78svh, 100vw - 210px);
+}
+@media (max-width: 759px) {
+  .personal[data-concise] .portraits {
+    max-width: 100%;
+  }
+}
+.personal[data-concise] .portraits .frame {
+  left: 0;
+  height: var(--photo-height);
+  aspect-ratio: auto;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.personal[data-concise] .album .frame .slides {
+  inset: 0;
+  display: grid;
+  background: transparent;
+  animation: none;
+}
+.slide {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  grid-area: 1 / 1;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+}
+.photo {
+  position: relative;
+  max-width: 100%;
+}
+.frame .photo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: var(--photo-height);
+  object-fit: contain;
+}
+.frame .photo i {
+  right: 10px;
+  bottom: 10px;
+  width: 34px;
+  height: 34px;
+}
+.slide[aria-hidden="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.playback {
+  position: relative;
+}
+.playback svg[viewBox="0 0 44 44"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: #ffda8c;
+  stroke-width: 2;
+  stroke-dasharray: 1;
+}
+@media (max-width: 355px) {
+  .personal[data-concise] .album .switcher { gap: 7px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .playback circle {
+    animation: photoTimer linear both;
+  }
+  @keyframes photoTimer {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  .slide[aria-hidden="true"] {
+    transition: opacity .85s ease, transform 1s ease;
+    transform: scale(.86) rotate(-3deg);
+  }
+  .album[data-show] .slide[aria-hidden="false"] {
+    z-index: 1;
+    animation: revealPhoto 1.25s cubic-bezier(.4,0,.2,1) both;
+  }
+  @keyframes revealPhoto {
+    from {
+      clip-path: polygon(0 0, 0 0, -30% 100%, 0 100%);
+      transform: translateX(6%) scale(.94);
+    }
+    to {
+      clip-path: polygon(0 0, 130% 0, 100% 100%, 0 100%);
+      transform: translateX(0) scale(1);
+    }
+  }
+  .album[data-show] .slide[aria-hidden="false"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: #ffe8aa;
+    box-shadow: 0 0 16px #ffd06a;
+    animation: goldTrail 1.25s cubic-bezier(.4,0,.2,1) both;
+  }
+  @keyframes goldTrail {
+    from {
+      clip-path: polygon(-1% 0, 0 0, -30% 100%, -31% 100%);
+      opacity: 0;
+    }
+    40% { opacity: .92; }
+    to {
+      clip-path: polygon(129% 0, 130% 0, 100% 100%, 99% 100%);
+      opacity: 0;
+    }
+  }
+}
+@media (min-width: 760px) {
+  .personal[data-concise] .switcher button:is(:first-child, :last-child) {
+    position: absolute;
+    top: calc(var(--photo-height) / 2 - 26px);
+    width: 52px;
+    height: 52px;
+  }
+  .switcher button:first-child { right: calc(100% + 40px); }
+  .switcher button:last-child { left: calc(100% + 40px); }
+}
+.personal[data-concise] .switcher button:hover {
+  background: #fff1d4;
+  color: var(--wine);
+}
+.personal[data-concise] .switcher {
+  margin-top: 3.5svh;
+  gap: 14px;
+}
+.personal[data-concise] .switcher button {
+  background: #48102780;
+  border-color: #f6d29585;
+  color: #ffe4ae;
+}
+.personal .switcher .thumbnail {
+  width: 48px;
+  height: 48px;
+  display: block;
+  padding: 3px;
+  opacity: 0.72;
+}
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.personal .switcher .thumbnail[aria-pressed="true"] {
+  border-color: #ffe2a3;
+  box-shadow: 0 0 12px #ffcb7955;
+  opacity: 1;
+}
+.personal .album .caption {
+  margin-top: 10px;
+  color: #ffedcd;
+  font: italic 500 22px/1.3 var(--display);
+}
+
+
+.fireflies {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #ffb65a4a, transparent 62%);
+}
+.fireflies i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #fff2ba;
+  border-radius: 50%;
+  box-shadow: 0 0 5px 1px #ffd686, 0 0 18px 5px #ffaf4973;
+  opacity: .7;
+}
+.fireflies i:nth-child(4n) {
+  width: 10px;
+  height: 10px;
+  filter: blur(4px);
+}
+.fireflies i:nth-child(5n) {
+  width: 14px;
+  height: 18px;
+  clip-path: polygon(50% 0, 59% 40%, 100% 50%, 59% 60%, 50% 100%, 41% 60%, 0 50%, 41% 40%);
+}
+.personal[data-concise] .frame {
+  filter: drop-shadow(0 15px 19px #26071466);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .album[data-show] .fireflies i {
+    animation-name: driftLight;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+  }
+  @keyframes driftLight {
+    0% { opacity: 0; transform: translate(-12px, 9svh) scale(.5); }
+    35% { opacity: .95; transform: translate(16px, 1svh); }
+    65% { opacity: .52; transform: translate(-6px, -5svh) scale(.8); }
+    100% { opacity: 0; transform: translate(12px, -13svh); }
+  }
+  .personal[data-concise] .switcher button {
+    transition: scale .3s, opacity .3s, box-shadow .3s;
+  }
+  .personal[data-concise] .switcher button:is(:hover, :focus-visible) {
+    scale: 1.1;
+    box-shadow: 0 0 16px #ffe3aa70;
+  }
+}
+
+/* Elaine and Joel's evening edition */
+.personal[data-concise] {
+  --wine: #193849;
+  --bronze: #815c31;
+  --ink: #102e40;
+  --night: #081d2c;
+  --gold: #ffdc9e;
+  --shore: url("./blue-hour.webp");
+}
+@media (max-aspect-ratio: 1/1) {
+  .personal[data-concise] { --shore: url("./blue-hour-portrait.webp"); }
+}
+.personal[data-concise] .nav > button {
+  color: #fff4dc;
+  background: #071b29ba;
+  border: 1px solid #ffe0a666;
+  box-shadow: 0 4px 22px #04122122;
+  backdrop-filter: blur(16px);
+}
+.personal[data-concise] .nav > button:is(:hover,[aria-expanded=true],[data-playing=true]) {
+  background: #183c51;
+  border-color: var(--gold);
+}
+.personal[data-concise] .nav > button:first-child {
+  color: var(--gold);
+}
+.personal[data-concise] .progress::-webkit-progress-value {
+  background: linear-gradient(90deg,#a77a44,#ffe3a2);
+}
+.personal[data-concise] :global(.invitation.rosewater .rw-scenes .opening .pin .cue) {
+  color: #152b3c;
+  background: linear-gradient(120deg,#ffe9bf,#ffdc9e);
+  border: 1px solid #fff3db;
+  box-shadow: 0 6px 32px #03091366;
+  font-weight: 600;
+}
+.personal[data-concise] :global(.opening .pin .cue .cue-arrow) {
+  background: #152b3c;
+  color: #ffe4b6;
+}
+.personal[data-concise] .story {
+  background: linear-gradient(#fff8ee38,#fff9ef33),url("./letterpress.webp") center/cover;
+}
+.personal[data-concise] .words {
+  background: radial-gradient(ellipse at center, #fffaf2 60%, #fff9f0d9);
+  border-radius: 2px;
+  outline: 1px solid #bc925a88;
+  border-color: #bc925aaa;
+  padding: clamp(22px,3svh,38px) 5%;
+}
+.personal[data-concise] .words h3 {
+  font-style: italic;
+  font-weight: 500;
+}
+.personal[data-concise] .words p { color: #324554; }
+.personal[data-concise] .words .action {
+  background: var(--night);
+  color: #ffedcb;
+}
+.personal[data-concise] :global(.invitation.rosewater .rw-hero .rw-scenes .families .fpin) {
+  background: radial-gradient(ellipse at 50% 25%, #204a5def, #071a2df0 72%),var(--shore) center/cover;
+}
+.personal[data-concise] :global(.invitation.rosewater .rw-hero .families .fpin::before) {
+  border-radius: 4px;
+  border-color: #ebc88a70;
+}
+.personal[data-concise] .album {
+  background: linear-gradient(#061524b0,#071b28a8 50%,#07192b96), var(--shore) center/cover;
+  background-blend-mode: normal;
+}
+.personal[data-concise] .album h2:lang(en) {
+  font-weight: 400;
+  font-style: italic;
+}
+.personal[data-concise] .album .switcher button {
+  background: #071b2cb0;
+}
+.personal[data-concise] .album .switcher button:hover {
+  color: var(--gold);
+}
+.personal[data-concise] .fireflies {
+  background: radial-gradient(ellipse at center, #cfab8438, transparent 60%);
+}
+.personal[data-concise] :global(.invitation.rosewater #rsvp.rw-chapter) {
+  background: linear-gradient(#fff8eb33,#fff8eb33),url("./letterpress.webp") center/cover;
+}
+.personal[data-concise] :global(.invitation.rosewater #rsvp .guest-reply form) {
+  background: #fffbf4f5;
+  border-radius: 6px;
+  box-shadow: 0 20px 52px #29180c20,inset 0 0 0 6px #fffaf1,inset 0 0 0 7px #bc965d80;
+}
+
+.personal[data-concise] :global(.invitation.rosewater) {
+  --rw-wine: #153549;
+}
+.personal[data-concise] :global(.invitation.rosewater .rw-scenes .rw-evening) {
+  background:
+    linear-gradient(#090f21bd, transparent 45%, #080f2177),
+    url("./banquet.webp") center/cover;
+}
+.personal[data-concise] :global(.invitation.rosewater .rw-scenes .r-head) {
+  background: linear-gradient(#081328bd, transparent);
+}
+.personal[data-concise] :global(.rw-drapes i) {
+  background:
+    linear-gradient(#020d1e88, transparent 42%, #080f2688),
+    repeating-linear-gradient(90deg, #041a29, #23506a 6%, #133b51 10%, #061923 16%);
+}
+.personal[data-concise] :global(.invitation.rosewater .rw-scenes .h-card),
+.personal[data-concise] :global(.invitation.rosewater .rw-scenes .r-card) {
+  background: linear-gradient(#fff9edda,#fff9edef), url("./letterpress.webp") center/cover;
+  border-radius: 6px;
+  color: var(--night);
+}
+.personal[data-concise] :global(.invitation.rosewater .rw-scenes .btn) {
+  gap: 6px;
+}
+.personal[data-concise] :global(.invitation.rosewater .rw-scenes .btn.ghost) {
+  color: var(--night);
+  border-color: #957341;
+}
+.personal[data-concise] :global(.invitation.rosewater .rw-hero .rw-scenes .couple .rw-pair) {
+  background: linear-gradient(#fff8ecd9,#fff8ece8),url("./letterpress.webp") center/cover;
+}
+.personal[data-concise] :global(.invitation.rosewater .rw-hero .rw-scenes .couple .rw-pair h2),
+.personal[data-concise] :global(.invitation.rosewater #rsvp .guest-reply > h3) {
+  color: var(--night);
+}
+.personal[data-concise] :global(.invitation.rosewater .rw-hero .rw-scenes .couple .rw-pair h2:lang(en)),
+.personal[data-concise] :global(.invitation.rosewater #rsvp .guest-reply > h3:lang(en)) {
+  font-style: italic;
+  font-weight: 500;
+}
+.personal[data-concise] :global(.invitation.rosewater #rsvp .guest-reply .choices input:not(:checked) + span) {
+  color: #143348;
+  border-color: #c6af8c;
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .personal[data-concise] :global(.invitation.rosewater .rw-scenes .opening .pin .cue) {
+    bottom: 2svh;
+    min-height: 36px;
+    padding-block: 4px;
+  }
+}
+:global(body):has(.personal[data-royal]) .shower i {
+  background: radial-gradient(ellipse at 10% 20%,#d79375,#8d283c 60%,#561225);
+  box-shadow: inset 2px 2px 4px #ffdea43b;
+}
+:global(body):has(.personal[data-royal]) .shower i:nth-child(3n) {
+  background: linear-gradient(115deg,#faf0c8,#ba8d56);
+  filter: none;
+}

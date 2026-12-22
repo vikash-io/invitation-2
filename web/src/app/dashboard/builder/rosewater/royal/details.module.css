@@ -1,0 +1,40 @@
+.candles {
+  width: clamp(60px,9svh,94px);
+  height: clamp(60px,9svh,94px);
+  margin: 0 auto 2.4svh;
+  perspective: 400px;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+}
+.candles { gap: 13%; }
+.candles i {
+  position: relative;
+  width: 18%;
+  height: 42%;
+  border-radius: 50% / 7%;
+  background: var(--gold);
+  box-shadow: 0 4px 0 #9e673e,0 6px 0 #e5c288;
+}
+.candles i:nth-child(2) { height: 65%; }
+.candles i::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 44%;
+  width: 2px;
+  height: 5px;
+  background: #291015;
+}
+.candles[aria-pressed=true] i::after {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 17%;
+  width: 66%;
+  aspect-ratio: .45;
+  background: radial-gradient(ellipse at bottom,#fffde0 28%,#ffbc58 74%);
+  border-radius: 55% 45% 55% 45% / 80% 80% 20% 20%;
+  box-shadow: 0 0 9px #dcb57970;
+  transform-origin: center bottom;
+}

@@ -1,0 +1,15 @@
+{
+  "partnerOne": "Aria",
+  "partnerTwo": "Kabir",
+  "chapters": [
+    { "id": "arrival", "eyebrow": "Together with their families", "title": "{partnerOne} & {partnerTwo}", "body": "invite you to a night of lanterns", "place": "centre" },
+    { "id": "lake", "line": "Every light on the water carries a wish." },
+    { "id": "doors", "line": "Tonight, the castle doors are open for you." },
+    { "id": "threshold" },
+    { "id": "hall", "eyebrow": "The wedding", "title": "14 February 2028", "body": "The Great Hall · Lakeside Castle, Udaipur" },
+    { "id": "guests", "line": "Everyone we love, under one roof." },
+    { "id": "celebrations", "eyebrow": "The celebrations", "lines": ["Vows in the Great Hall · 5:30 pm", "Dinner under the lanterns · 8:00 pm"] },
+    { "id": "vows", "line": "And in this light, we say forever." },
+    { "id": "reply", "title": "Will you be part of it?", "button": "Light a lantern for us", "sent": "Your lantern is on its way" }
+  ]
+}

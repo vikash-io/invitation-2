@@ -1,0 +1,423 @@
+body:has(.guest-site) {
+  padding: 0;
+  max-width: none;
+  background: #f6f1eb;
+}
+.guest-site {
+  --serif: "Cormorant Garamond Variable", Georgia, serif;
+  width: min(100%, 940px);
+  margin: auto;
+  background: #fffcf6;
+  min-height: 100dvh;
+  container-type: inline-size;
+}
+.guest-note {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 32px;
+  gap: 20px;
+  color: #923854;
+}
+.guest-note span {
+  font-size: 48px;
+}
+.guest-note h1 {
+  font: 500 clamp(42px, 8cqw, 76px)/1 var(--serif);
+}
+.guest-note p {
+  color: #514345;
+}
+.guest-note a {
+  justify-self: center;
+  padding: 12px 26px;
+  background: #923854;
+  color: white;
+  border-radius: 30px;
+  font-weight: 600;
+}
+.guest-site .ornament {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.guest-site .invitation a {
+  display: inline-block;
+}
+.guest-reply {
+  max-width: 480px;
+  margin: 28px auto 0;
+  outline: none;
+  white-space: normal;
+}
+.guest-reply form {
+  display: grid;
+  gap: 20px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+}
+.guest-reply :is(fieldset, label) {
+  min-width: 0;
+}
+.guest-reply :is(input:not([type="radio"]), textarea),
+.guest-reply .choices span {
+  width: 100%;
+  font:
+    400 16px/1.5 "DM Sans Variable",
+    sans-serif;
+  background: #fffdfb;
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, white);
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 6px;
+  color: #362a2a;
+}
+.guest-reply :is(input, textarea, button):focus-visible,
+.guest-reply label:has(input[type="radio"]:focus-visible) span {
+  outline: 2px solid var(--tone);
+  outline-offset: 3px;
+}
+
+.guest-reply small {
+  font-size: 13px;
+  font-weight: 400;
+  color: #645559;
+  margin-left: 6px;
+}
+.guest-reply .choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.guest-reply .choices label {
+  position: relative;
+  cursor: pointer;
+}
+.guest-reply .choices input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.guest-reply .choices span {
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding-inline: 5px;
+}
+.guest-reply input:not(:checked) + span svg {
+  display: none;
+}
+.guest-reply input:checked + span {
+  color: var(--tone);
+  background: var(--wash);
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+  font-weight: 600;
+}
+.guest-reply .send-reply {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: var(--tone);
+  color: white;
+  border-radius: 30px;
+  padding: 14px;
+  font-size: 16px;
+  margin: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+.guest-reply form button:disabled {
+  opacity: 0.7;
+}
+.guest-reply form [role="alert"] {
+  color: #9e2038;
+}
+.invitation-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #713246;
+}
+.invitation-actions .language {
+  margin-inline: 0;
+}
+.invitation #rsvp {
+  padding: clamp(24px, 6cqw, 60px) clamp(14px, 6cqw, 56px);
+  background-color: var(--tone);
+  background-image:
+    radial-gradient(#fff2 0.8px, transparent 1px),
+    linear-gradient(135deg, #ffffff0f, transparent 50%, #0002);
+  background-size:
+    16px 16px,
+    100% 100%;
+}
+#rsvp .guest-reply {
+  max-width: 520px;
+  margin: 0 auto;
+  position: relative;
+  scroll-margin-top: 16px;
+}
+.letter {
+  margin: auto;
+  width: 126px;
+}
+#rsvp .guest-reply > h3 {
+  color: #fff5e3;
+  line-height: 1.15;
+  margin: 6px 0 12px;
+  font-size: clamp(36px, 7cqw, 56px);
+  text-wrap: balance;
+}
+#rsvp .reply-note,
+#rsvp .guest-reply > p {
+  color: #fff5e3;
+  white-space: pre-line;
+  line-height: 1.5;
+}
+#rsvp form,
+.keepsake-reply {
+  margin: 26px auto 0;
+  background: #fffaf0;
+  color: var(--tone);
+  border-radius: 16px;
+  padding: clamp(19px, 5cqw, 36px);
+  box-shadow: 0 18px 35px #16060630;
+  outline: 1px solid color-mix(in srgb, var(--gold) 62%, transparent);
+  outline-offset: -7px;
+}
+#rsvp form {
+  grid-template-columns: minmax(0, 1fr);
+}
+.step-label,
+.party,
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.step-label,
+.reply-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 11px;
+  font-weight: 700;
+}
+.step-label {
+  padding-bottom: 15px;
+  border-bottom: 1px dashed var(--gold);
+}
+.reply-fields:not([hidden]) {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.occasion legend {
+  width: 100%;
+  text-align: center;
+  font: 600 29px/1.2 var(--serif);
+  margin-bottom: 6px;
+}
+.occasion legend small {
+  display: block;
+  font:
+    500 13px/1.5 "DM Sans Variable",
+    sans-serif;
+  margin: 0 0 5px;
+}
+.occasion + .occasion {
+  margin-top: 4px;
+}
+.guest-reply .choices span {
+  font-size: 15px;
+  min-height: 48px;
+  line-height: 1.3;
+  text-align: center;
+  height: 100%;
+  margin: 0;
+}
+.guest-reply .choices {
+  margin-top: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.guest-reply .choices svg {
+  flex: none;
+}
+.guest-reply input:checked + span {
+  background: var(--wash);
+}
+#rsvp .send-reply {
+  margin: 2px auto 0;
+  min-height: 50px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.guest-reply .edit-reply,
+.stepper button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  margin: 0;
+  text-decoration: none;
+  font-weight: 600;
+}
+.guest-reply .edit-reply {
+  justify-self: start;
+  min-height: 34px;
+}
+.recap {
+  margin-top: -16px;
+  color: #675654;
+  font-weight: 400;
+}
+.party {
+  flex-wrap: wrap;
+}
+.stepper {
+  gap: 0;
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, white);
+  border-radius: 30px;
+  background: white;
+}
+.stepper button {
+  height: 44px;
+  width: 44px;
+  border-radius: 50%;
+}
+#rsvp .stepper input {
+  appearance: textfield;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-align: center;
+  width: 40px;
+  background: none;
+}
+.stepper input::-webkit-inner-spin-button,
+.stepper input::-webkit-outer-spin-button {
+  appearance: none;
+}
+.keepsake-reply {
+  overflow: hidden;
+  isolation: isolate;
+  padding-bottom: 0;
+  position: relative;
+}
+#rsvp .keepsake-reply h3 {
+  margin: 16px 0 8px;
+  line-height: 1.1;
+}
+#rsvp .signature {
+  font: italic 600 30px/1.3 var(--serif);
+  color: var(--tone);
+  margin: 10px 0 22px;
+}
+.keepsake-reply strong {
+  display: block;
+  border-top: 1px dashed var(--gold);
+  padding: 18px 0 8px;
+}
+.accepted {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+.accepted b {
+  display: block;
+}
+.keepsake-reply .landscape {
+  width: 125%;
+  max-width: none;
+  margin: 15px -12.5% 0;
+}
+.petals {
+  position: absolute;
+  inset: 0 -3%;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+[lang="ta"] #rsvp :is(h3, legend) {
+  line-height: 1.55;
+  font-size: clamp(22px, 5cqw, 36px);
+}
+[lang="ta"] .step-label,
+[lang="ta"] .reply-kicker {
+  letter-spacing: normal;
+  font-size: 13px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .guest-reply .choices label:hover span,
+  .stepper button:enabled:hover {
+    background: var(--wash);
+  }
+  .guest-reply .send-reply:hover {
+    filter: brightness(1.15);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guest-reply .choices span,
+  .guest-reply button {
+    transition:
+      background-color 0.18s ease-out,
+      transform 0.18s ease-out,
+      filter 0.18s ease-out;
+  }
+  .guest-reply button:enabled:active,
+  .choices label:active span {
+    transform: scale(0.97);
+  }
+  .reply-fields:not([hidden]),
+  .keepsake-reply {
+    animation: unfold 0.28s ease-out;
+  }
+  .letter-paper {
+    animation: unfold 0.45s ease-out;
+  }
+  .petals i {
+    position: absolute;
+    top: -22px;
+    background: #e5ab4d;
+    width: 9px;
+    height: 16px;
+    border-radius: 90% 10%;
+    animation: fall linear both;
+  }
+  .petals i:nth-child(3n) {
+    background: #cd6681;
+  }
+  .petals i:nth-child(2n) {
+    border-radius: 10% 90%;
+    background: #f7b5ae;
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: translateY(9px);
+    }
+  }
+  @keyframes fall {
+    0% {
+      transform: translateY(0) rotate(0);
+    }
+    45% {
+      opacity: 1;
+      transform: translate(15px, 230px) rotate(220deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-22px, 610px) rotate(540deg);
+    }
+  }
+}

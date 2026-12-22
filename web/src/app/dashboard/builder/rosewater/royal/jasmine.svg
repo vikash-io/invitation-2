@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 92">
+<defs>
+ <linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#ebdab1"/><stop offset="1" stop-color="#94724d"/></linearGradient>
+ <radialGradient id="petal" cx=".5" cy="1" r=".95"><stop stop-color="#dcb684"/><stop offset=".6" stop-color="#fff2d9"/><stop offset="1" stop-color="#fff"/></radialGradient>
+ <path id="p" d="M0 1C-11-6-6-18 1-17Q11-14 0 1" fill="url(#petal)" stroke="#dec494" stroke-width=".4"/>
+ <g id="flower"><use href="#p"/><use href="#p" transform="rotate(60)"/><use href="#p" transform="rotate(120)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(240)"/><use href="#p" transform="rotate(300)"/><circle r="2.8" fill="#ba8545"/><circle r="1.4" fill="#fff5d5"/></g>
+</defs>
+<path d="M3 87Q45 60 56 4M23 70Q58 49 119 57M34 56Q57 35 87 25M48 42L64 13M35 58L25 29M63 56L90 40M62 56L86 67M22 71L55 74" fill="none" stroke="#d8b67a" stroke-width="1.4"/>
+<path fill="url(#leaf)" d="M33 56Q11 51 14 24Q32 36 33 56M45 39Q29 18 43 7Q50 18 45 39M59 37Q59 21 80 12Q76 29 59 37M79 55Q90 38 109 44Q95 55 79 55M64 56Q93 54 101 74Q74 71 64 56M33 66Q50 65 60 86Q40 80 33 66"/>
+<g fill="#fff8e8"><circle cx="55" cy="5" r="3"/><circle cx="65" cy="12" r="3.4"/><circle cx="26" cy="28" r="3.5"/><circle cx="119" cy="57" r="3.3"/><circle cx="110" cy="55" r="2.4"/><circle cx="88" cy="25" r="3"/><circle cx="91" cy="39" r="3"/><circle cx="56" cy="74" r="3"/></g>
+<use href="#flower" transform="translate(48 34) scale(.75)"/><use href="#flower" transform="translate(71 51) scale(.86) rotate(20)"/><use href="#flower" transform="translate(39 59) rotate(-18)"/>
+</svg>
