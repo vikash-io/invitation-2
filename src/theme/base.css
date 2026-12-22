@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "../../public/scrollbars.css";
+@theme {
+  --font-sans: "DM Sans Variable", sans-serif;
+}
+:root {
+  --display: "Cormorant Garamond Variable", Georgia, serif;
+}

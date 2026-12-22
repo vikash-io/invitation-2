@@ -1,0 +1,267 @@
+.personal {
+  --wine: #782c40;
+  --bronze: #946337;
+  --ink: #4e242b;
+  --paper: #fff8ee;
+  --rose: #f5d8ce;
+  --sans: "DM Sans Variable", sans-serif;
+  --display: "Cormorant Garamond Variable", Georgia, serif;
+}
+.personal button {
+  cursor: pointer;
+}
+.personal .progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 12;
+  width: 100%;
+  height: 3px;
+  border: none;
+  appearance: none;
+  background: transparent;
+  color: var(--wine);
+}
+.progress::-webkit-progress-bar {
+  background: transparent;
+}
+.progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #8b2e44, #d69c57);
+}
+.progress::-moz-progress-bar {
+  background: var(--wine);
+}
+.nav {
+  position: fixed;
+  top: max(env(safe-area-inset-top), clamp(14px, 2.6vh, 32px));
+  left: clamp(14px, 3vw, 56px);
+  right: clamp(14px, 3vw, 56px);
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  z-index: 10;
+  pointer-events: none;
+  color: var(--wine);
+}
+.nav > * {
+  pointer-events: auto;
+}
+.nav button,
+.nav nav {
+  background: #fffaf1ef;
+  border: 1px solid #b98a5e75;
+  box-shadow: 0 4px 22px #5d292624;
+  backdrop-filter: blur(14px);
+}
+.nav button {
+  border-radius: 40px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 16px;
+  gap: 11px;
+  font: 600 13px var(--sans);
+  transition: background 0.26s;
+}
+.nav button:first-child {
+  margin-right: auto;
+  padding: 0 13px 0 19px;
+  color: var(--paper);
+  background: var(--wine);
+  box-shadow:
+    inset 0 0 0 3px var(--wine),
+    inset 0 0 0 4px #e7c58b82,
+    0 5px 18px #43182429;
+}
+.nav span {
+  font: 600 23px/1 var(--display);
+}
+.nav i {
+  font: italic 300 17px Spectral;
+  color: #fcd39c;
+}
+.nav button:last-child {
+  width: 44px;
+  padding: 0;
+}
+.nav nav {
+  position: absolute;
+  top: 54px;
+  left: 0;
+  padding: 9px;
+  border-radius: 18px;
+  width: max-content;
+  font: 500 15px var(--sans);
+  animation: arrive 0.35s both;
+}
+.nav nav a {
+  display: block;
+  padding: 13px 22px;
+  border-radius: 10px;
+}
+.nav nav a:hover,
+.nav button:hover:not(:first-child) {
+  background: #fae3d7;
+}
+.personal .eyebrow {
+  font: 600 12px/1.55 var(--sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #f5cc97;
+}
+.personal:lang(ta) .eyebrow {
+  letter-spacing: 0;
+}
+@media (max-width: 780px) {
+  .nav button {
+    height: 41px;
+    padding-inline: 13px;
+  }
+  .nav button:last-child {
+    width: 41px;
+  }
+}
+
+.dismiss {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: #41132b18;
+}
+
+.nav nav {
+  max-height: calc(100svh - 80px);
+  overflow-y: auto;
+}
+
+.personal .nav .tour {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  gap: 8px;
+  background: #fffaf1f5;
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+.personal .tour span {
+  font: 600 13px var(--sans);
+}
+.personal .nav .tour[data-playing="true"] {
+  background: var(--wine);
+  color: var(--paper);
+}
+.personal .nav .tour[data-playing="true"]:hover {
+  background: #632035;
+}
+.personal .nav nav {
+  max-height: min(74svh, 670px);
+  overscroll-behavior: contain;
+}
+.personal .nav nav a {
+  padding-block: 10px;
+}
+.personal .nav nav a[aria-current] {
+  background: #f6decc;
+}
+.personal .nav nav a[aria-current]::after {
+  content: "✦";
+  margin-left: 12px;
+  color: var(--bronze);
+}
+.personal .relatives > div {
+  margin-top: min(1.6svh, 18px);
+}
+.personal .relatives .eyebrow {
+  color: #ffda9d;
+  display: block;
+  font-size: clamp(10px, 1.3svh, 13px);
+  margin-bottom: 0.4em;
+  letter-spacing: 0.155em;
+}
+.personal .relatives p {
+  font:
+    400 clamp(15px, 2.25svh, 24px)/1.32 Spectral,
+    serif;
+}
+.personal:lang(ta) .relatives .eyebrow {
+  letter-spacing: 0;
+}
+@media (max-width: 700px) {
+  .personal .nav .tour {
+    padding-inline: 0;
+    width: 42px;
+  }
+  .personal .tour span {
+    display: none;
+  }
+  .personal .relatives p {
+    font-size: clamp(14px, min(3.9vw, 2.2svh), 18px);
+  }
+  .personal .relatives > div {
+    margin-top: 1.2svh;
+  }
+  .personal .relatives .eyebrow {
+    font-size: 10px;
+    margin-bottom: 0.12em;
+    letter-spacing: 0.09em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .personal .nav .tour,
+  .personal [data-unseal] {
+    display: none;
+  }
+}
+@media (max-height: 700px) {
+  .personal .relatives .eyebrow {
+    font-size: 9px;
+  }
+  .personal .relatives p {
+    font-size: 12px;
+  }
+  .personal .relatives > div {
+    margin-top: 0.75svh;
+  }
+}
+@media (max-width: 380px) {
+  .personal .nav .tour {
+    position: static;
+    translate: none;
+  }
+  .personal .nav {
+    gap: 6px;
+  }
+  .personal .nav button[lang] {
+    padding-inline: 10px;
+  }
+}
+.personal .relatives .memorial p {
+  font-style: italic;
+  color: #ffdda5;
+}
+.personal .relatives .memorial .eyebrow::before {
+  content: "✝ ";
+  color: #f7c27d;
+}
+.personal .nav nav {
+  z-index: 2;
+}
+.personal[data-concise] .nav > button {
+  color: #fff4dc;
+  background: #071b29ba;
+  border: 1px solid #ffe0a666;
+  box-shadow: 0 4px 22px #04122122;
+  backdrop-filter: blur(16px);
+}
+.personal[data-concise] .nav > button:is(:hover,[aria-expanded=true],[data-playing=true]) {
+  background: #183c51;
+  border-color: var(--gold);
+}
+.personal[data-concise] .nav > button:first-child {
+  color: var(--gold);
+}
+.personal[data-concise] .progress::-webkit-progress-value {
+  background: linear-gradient(90deg,#a77a44,#ffe3a2);
+}

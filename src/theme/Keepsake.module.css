@@ -1,0 +1,155 @@
+.lake {
+  isolation: isolate;
+  position: relative;
+  height: max(100svh, 620px);
+  overflow: hidden;
+  text-align: center;
+}
+.lake .gratitude {
+  position: absolute;
+  inset: 11% 0 55%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 2svh, 25px);
+  align-items: center;
+  justify-content: center;
+  color: #fff4d8;
+}
+.lake .gratitude h2 {
+  font-size: min(10svh, 14vw);
+  color: inherit;
+}
+.lake .gratitude i,
+.lake .gratitude p {
+  color: #f5ce93;
+}
+.lake button,
+.lake a {
+  text-decoration: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font: 600 14px var(--sans);
+  border: 1px solid #f4cb88;
+  background: #18142b99;
+  color: #ffdfa3;
+  padding: 12px 21px;
+  border-radius: 40px;
+}
+.lake .actions {
+  position: absolute;
+  inset: auto 4% 14%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.lake .actions :is(button, a) {
+  min-height: 44px;
+  padding: 10px 16px;
+  background: #17142de6;
+  color: #ffe5b5;
+  border: 1px solid #eec98d;
+  font: 600 14px/1.3 var(--sans);
+  border-radius: 40px;
+}
+.lake .actions :is(button, a):hover {
+  background: #ffe5b5;
+  color: #17142d;
+}
+.lake > a {
+  position: absolute;
+  bottom: 4%;
+  right: 5%;
+  padding: 12px;
+}
+.lake button:hover,
+.lake a:hover {
+  background: #ffdfa3;
+  color: #241834;
+}
+.lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  perspective: 950px;
+}
+.lights > i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff6c6;
+  box-shadow: 0 0 8px 2px #ffbe53;
+  animation: twinkle 3.6s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (min-aspect-ratio: 16/9) {
+  .lake {
+    background-size: 100% 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lake .gratitude button,
+  .lights {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .burst {
+    position: absolute;
+    top: 38%;
+    animation: settle 2.2s 2.35s both;
+  }
+  .burst i {
+    position: absolute;
+    width: 2px;
+    height: 5px;
+    border-radius: 100%;
+    background: #ffe89d;
+    box-shadow: 0 0 6px 1px #ffb152;
+    animation: sparks 1.75s 2.35s ease-out both;
+  }
+  .burst i:nth-child(even) {
+    animation-duration: 1.3s;
+    --distance: 8vmin;
+  }
+  @keyframes sparks {
+    0% {
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(var(--distance, 14vmin)) scale(0.45);
+      opacity: 0;
+    }
+  }
+  @keyframes settle {
+    to {
+      translate: 0 4svh;
+    }
+  }
+}
+:global([data-concise]) .lake .actions {
+  left: 50%;
+  right: auto;
+  width: min(95%, 560px);
+  translate: -50% 0;
+}
+:global([data-concise]) .lake .actions :is(button, a) {
+  flex: none;
+  width: auto;
+  margin: 0;
+  background: #06192ce0;
+}
